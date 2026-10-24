@@ -1,8 +1,19 @@
 import assert from 'node:assert/strict';
-import {COUNTS,makePuzzle,pieceAt,levelFromXP,earnedBatchXP,completionBonus} from './dist/engine.mjs';
+import {COUNTS,makePuzzle,pieceAt,levelFromXP,earnedBatchXP,completionBonus,shuffledPieceOrder,seeded} from './dist/engine.mjs';
 import {dropGroup,neighbors,restoreLoose,snapRadius,xpForLevel,nextReward,unlockedBetween,dailyChallenge,colorFamily,regionMatches} from './dist/mechanics.mjs';
 import {comfortZoom,cameraCenter,panAtCenter,restoreCamera} from './dist/viewport.mjs';
 for(const count of COUNTS){
+ const original=Array.from({length:count},(_,id)=>id),placedIds=new Set([0,3]);
+ const first=shuffledPieceOrder(count,null,new Set(),seeded(81));
+ const savedOrder=[...first];
+ const resumed=shuffledPieceOrder(count,first,placedIds,seeded(82));
+ assert.deepEqual([...first].sort((a,b)=>a-b),original,'Shuffle keeps every piece exactly once.');
+ assert.deepEqual([...resumed].sort((a,b)=>a-b),original);
+ assert.notDeepEqual(first,original,'New games do not start in image order.');
+ assert.notDeepEqual(resumed.filter(id=>!placedIds.has(id)),first.filter(id=>!placedIds.has(id)),'Resume changes the available tray order.');
+ for(const id of placedIds)assert.equal(resumed.indexOf(id),first.indexOf(id),'Placed pieces are unaffected.');
+ assert.deepEqual(shuffledPieceOrder(count,Array(count).fill(0),new Set(),seeded(81)),first,'Malformed saved orders recover without losing pieces.');
+ assert.deepEqual(first,savedOrder,'Shuffling does not mutate the saved input array.');
  for(const ratio of [1.5,.8,4/3]){
   const p=makePuzzle(count,ratio,4581);
   assert.equal(p.pieces.length,count);
@@ -20,6 +31,9 @@ for(const count of COUNTS){
   assert.deepEqual(p,makePuzzle(count,ratio,4581),'Persisted seed must reproduce every shape.');
  }
 }
+assert.deepEqual(shuffledPieceOrder(3,[0,1,2],new Set([0]),()=>.999),[0,2,1],'An unchanged random shuffle still changes the last two pieces.');
+assert.deepEqual(shuffledPieceOrder(3,[0,1,2],new Set([0,1,2])),[0,1,2]);
+assert.deepEqual(shuffledPieceOrder(3,[0,1,2],new Set([0,1])),[0,1,2]);
 for(let before=0;before<1000;before++){
  assert.equal(earnedBatchXP(before,before+1),(before+1)%10===0?50:0,'XP must change only on each tenth piece.');
 }
@@ -67,3 +81,4 @@ for(const scale of [.18,.28,.42]){
 }
 console.log('PASS: exact piece counts and shapes; 1000 XP transitions; magnetic snapping and groups; save migration; reward thresholds; daily challenge; color and region filters.');
 console.log('PASS: mobile comfort zoom, saved camera and orientation geometry.');
+console.log('PASS: shuffled tray on start and resume, full permutations, unchanged input, saved-order recovery and last-two-piece reshuffle.');

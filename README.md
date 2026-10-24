@@ -6,6 +6,8 @@ Jogo de quebra-cabeças de paisagens para navegadores de celular e computador.
 
 Abra o link publicado. Escolha uma das 10 paisagens e uma quantidade: 20, 30, 40, 60, 80, 100, 150, 200, 300, 400, 500, 600, 750 ou 1000 peças.
 
+As peças disponíveis na bandeja são embaralhadas ao começar ou retomar uma partida. Em Organizar, “Embaralhar” mistura novamente as peças. Os encaixes, grupos e posições já montados continuam salvos. A bandeja não exibe números que revelem a posição correta da imagem; grupos conectados mostram apenas a quantidade de peças juntas.
+
 Arraste uma peça para cima para levantá-la da bandeja. Deslize para os lados para percorrer a bandeja. As peças encaixam quando chegam perto do lugar correto; peças vizinhas podem ser conectadas fora do encaixe e movidas juntas. Você também pode tocar em uma peça e no seu lugar no tabuleiro. Use o zoom, a organização por cor e região, o filtro de bordas, a imagem de referência e as dicas. As setas laterais trocam páginas de 24 peças. As barras de rolagem ficam invisíveis, preservando os gestos, a roda do mouse e o teclado.
 
 ## Uso no celular

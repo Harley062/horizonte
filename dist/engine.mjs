@@ -18,6 +18,15 @@ export function shuffled(list, random=Math.random) {
   for(let i=result.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
   return result;
 }
+export function shuffledPieceOrder(count,previous,placed=new Set(),random=Math.random) {
+  const valid=Array.isArray(previous)&&previous.length===count&&new Set(previous).size===count&&previous.every(id=>Number.isInteger(id)&&id>=0&&id<count);
+  const source=valid?previous:Array.from({length:count},(_,id)=>id);
+  const available=source.filter(id=>!placed.has(id)),mixed=shuffled(available,random);
+  // Even with only two pieces left, a shuffle must visibly change the tray.
+  if(mixed.length>1&&mixed.every((id,i)=>id===available[i]))[mixed[0],mixed[1]]=[mixed[1],mixed[0]];
+  let index=0;
+  return source.map(id=>placed.has(id)?id:mixed[index++]);
+}
 export function makePuzzle(count,ratio,seed=1) {
   const {cols,rows}=gridFor(count,ratio), width=1200,height=width/ratio,cw=width/cols,ch=height/rows;
   const random=seeded(seed),pieces=[];
