@@ -22,8 +22,12 @@ export function shuffledPieceOrder(count,previous,placed=new Set(),random=Math.r
   const valid=Array.isArray(previous)&&previous.length===count&&new Set(previous).size===count&&previous.every(id=>Number.isInteger(id)&&id>=0&&id<count);
   const source=valid?previous:Array.from({length:count},(_,id)=>id);
   const available=source.filter(id=>!placed.has(id)),mixed=shuffled(available,random);
-  // Even with only two pieces left, a shuffle must visibly change the tray.
-  if(mixed.length>1&&mixed.every((id,i)=>id===available[i]))[mixed[0],mixed[1]]=[mixed[1],mixed[0]];
+  // Move every available piece out of its previous slot, including small trays.
+  if(mixed.length>1){
+    const fixed=mixed.flatMap((id,i)=>id===available[i]?[i]:[]);
+    if(fixed.length===1){const i=fixed[0],j=(i+1)%mixed.length;[mixed[i],mixed[j]]=[mixed[j],mixed[i]];}
+    else if(fixed.length>1){const first=mixed[fixed[0]];for(let i=0;i<fixed.length-1;i++)mixed[fixed[i]]=mixed[fixed[i+1]];mixed[fixed.at(-1)]=first;}
+  }
   let index=0;
   return source.map(id=>placed.has(id)?id:mixed[index++]);
 }

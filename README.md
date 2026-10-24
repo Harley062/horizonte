@@ -62,6 +62,7 @@ Abra http://localhost:4173 no navegador. Para acessar pelo celular na mesma rede
 ```text
 node checks.mjs
 node comfort-checks.mjs
+node adventure-checks.mjs
 ```
 
 As verificações cobrem as 14 contagens em três proporções de imagem, encaixes correspondentes, reconstrução a partir da semente, limites de posição, 1.000 transições de XP, limites dos níveis, união e encaixe magnético de grupos, retomada das peças soltas, filtros e escolha diária determinística. No navegador com tela de 390 × 844, foram verificados arraste e união de duas peças, encaixe do grupo, retomada após recarga, XP na décima peça, bloqueio e equipamento das recompensas, conclusão e repetição do desafio diário sem duplicar bônus e filtros em uma partida de 1.000 peças. O arraste foi exercitado com ponteiro de mouse; os gestos de toque ainda precisam de uma verificação em celular físico.
@@ -72,8 +73,24 @@ Na versão 1.1, foram exercitados no navegador os tamanhos maiores em 320 × 568
 
 ## Imagens
 
-Sete fotografias foram obtidas do Pexels. Autores e páginas originais estão na tela “Sobre as imagens” do jogo. Licença: https://www.pexels.com/license/
+Dez fotografias foram obtidas do Pexels, incluindo as três paisagens extras dos destinos. Autores e páginas originais estão na tela “Sobre as imagens” do jogo. Licença: https://www.pexels.com/license/
 
 As três paisagens `alpine.png`, `tropical.png` e `sakura.png` foram criadas com a ferramenta integrada de geração de imagens da OpenAI, sem usar a API ou uma chave do usuário. As instruções finais usadas estão em `image-prompts.json`. Os arquivos finais estão em `dist/assets/` e são distribuídos junto deste projeto.
 
-O jogo para navegador também é empacotado no aplicativo Android Horizonte 1.1.0 para instalação direta, com os mesmos recursos locais. A publicação em lojas Android e iOS é uma etapa separada.
+O jogo para navegador também é empacotado no aplicativo Android Horizonte 1.2.0 para instalação direta, com os mesmos recursos locais. A publicação em lojas Android e iOS é uma etapa separada.
+
+
+## Novidades da versão 1.2
+
+- Embaralhamento reforçado: todas as peças disponíveis mudam de posição na ordem geral da bandeja, ao iniciar, retomar ou embaralhar (quando há pelo menos duas). Os encaixes e grupos continuam preservados.
+- Pinça com dois dedos usa a posição inicial do gesto como âncora, permite aproximar e deslocar ao mesmo tempo e continua o movimento com um dedo sem encaixar por acidente. As peças ficam elevadas acima do dedo durante o arraste.
+- A montagem usa uma camada reaproveitada para as peças encaixadas, um caminho de contornos preparado uma vez e um cache de até 96 miniaturas. O cache de imagens também é limitado. Isso reduz reconstruções de formas e recortes a cada movimento em puzzles de 1.000 peças.
+- Minhas fotos: até três imagens JPEG, PNG ou WebP de até 20 MB, redimensionadas para até 1.600 px e recomprimidas em JPEG. No Android, a leitura usa apenas o documento escolhido e corrige a orientação EXIF; não requer acesso geral à galeria. As fotos ficam locais, acompanham o arquivo de progresso e podem ser removidas após confirmação. Remover uma foto apaga suas montagens e preserva o XP.
+- Destinos: Montanhas, Praias e Florestas mostram a conclusão de três paisagens por capítulo. Uma foto extra é liberada em cada destino, nos níveis 2, 3 e 4. As dez paisagens originais permanecem livres e a conquista Volta ao mundo continua se referindo a elas. O desafio diário mantém sua seleção original entre as dez, preservando partidas existentes.
+- Sons ambientes sintetizados localmente: chuva, mar e floresta, com volume independente. São desligados ao pausar, ir ao início ou colocar o aplicativo em segundo plano. O cronômetro visual pode ser ocultado, sem alterar a medição para estatísticas.
+- Rotação opcional nas novas partidas, em incrementos de 90 graus. Os modos normal e com rotação guardam partidas separadas. Peças giradas precisam voltar à orientação correta antes de encaixar ou formar grupos. O bônus de conclusão é de 3 XP por peça, e o XP de blocos continua em 50 a cada dez encaixes.
+- Tutorial interativo: selecionar, encaixar no contorno destacado, aproximar e abrir Organizar. Pode ser encerrado e repetido em Ajustes > Aprender jogando. Usuários das versões anteriores mantêm a ajuda como já vista.
+
+Fotos extras: [Silêncio dos fiordes — Ömer Gülen](https://www.pexels.com/photo/a-snowy-mountain-range-with-a-lake-in-the-background-20219263/), [Ilha escondida — Andres Campos](https://www.pexels.com/photo/aerial-view-of-tropical-island-with-vibrant-foliage-36160064/), [Refúgio das águas — alleksana](https://www.pexels.com/photo/amazing-waterfall-in-green-tropical-rainforest-4407569/).
+
+Validação 1.2: os três scripts de verificações passaram. No navegador, foram exercitados tutorial completo, foto pelo seletor, partida de 1.000 peças com rotação, sons e cronômetro, embaralhamento com zero posições visíveis repetidas, remoção confirmada da foto e transferência de uma foto realmente exportada pelo Android. Foram inspecionadas as telas 320 × 568, 390 × 844 e 844 × 390, sem rolagem horizontal, e não houve erros ou avisos no console. No emulador Android 16, passaram os testes do APK assinado, treze imagens offline, dez peças e 50 XP preservados na atualização 1.1 → 1.2, conclusão normal e com rotação, desbloqueio por nível, seletor de fotos, mil peças, pinça com dois toques, exportação/importação com foto, retomada e tutorial. A fluidez e o áudio ainda precisam de avaliação em celulares físicos, especialmente modelos com pouca memória.

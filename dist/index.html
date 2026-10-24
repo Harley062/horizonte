@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="horizonte-ui/app.css">
   <link rel="stylesheet" href="comfort.css">
+  <link rel="stylesheet" href="adventure.css">
+  <link rel="stylesheet" href="horizonte-ui/polish.css">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true"><defs>
@@ -40,11 +42,12 @@
   <main class="home-main">
     <div class="intro"><div><p class="eyebrow"><span></span> UM RESPIRO NO SEU DIA</p><h1>Uma pausa. Um novo <em>horizonte.</em></h1><p class="intro-copy">Escolha uma paisagem, encontre seu ritmo e deixe cada peça levar você para longe.</p></div><div class="intro-note"><svg><use href="#leaf"/></svg><span>Sem pressa.<br>O tempo é seu.</span></div></div>
     <section class="featured" aria-label="Prepare seu quebra-cabeça">
-      <div class="featured-photo"><img id="featured-img" src="assets/alpine.png" alt="Lago esmeralda entre montanhas"><span class="photo-tag"><svg><use href="#mountain"/></svg> SUA PRÓXIMA ESCAPADA</span><div class="photo-caption"><span id="featured-category">MONTANHAS & LAGOS</span><h2 id="featured-title">Lago esmeralda</h2><p id="featured-description">Um refúgio entre montanhas e reflexos.</p></div><span class="photo-counter"><span id="photo-index">01</span> / 10</span></div>
+      <div class="featured-photo"><img id="featured-img" src="assets/alpine.png" alt="Lago esmeralda entre montanhas"><span class="photo-tag"><svg><use href="#mountain"/></svg> SUA PRÓXIMA ESCAPADA</span><div class="photo-caption"><span id="featured-category">MONTANHAS & LAGOS</span><h2 id="featured-title">Lago esmeralda</h2><p id="featured-description">Um refúgio entre montanhas e reflexos.</p></div><span class="photo-counter"><span id="photo-index">01</span><span id="photo-total"> / 10</span></span></div>
       <div class="setup"><p class="eyebrow">DO SEU JEITO</p><h2>Qual é o seu ritmo?</h2><p class="muted">De uma pausa rápida a uma grande conquista.</p><div class="count-heading"><span>Quantidade de peças</span><span id="difficulty-label">Tranquilo</span></div><div class="count-options" id="count-options"></div><label class="select-label" for="piece-count">Todas as opções</label><select id="piece-count" aria-label="Quantidade de peças"></select><div class="difficulty-note"><svg><use href="#puzzle"/></svg><p id="count-note">Um pequeno desafio para desacelerar.</p></div><button class="primary-button" id="start-btn"><svg><use href="#puzzle"/></svg><span>Começar a montar</span><svg class="button-arrow"><use href="#arrow"/></svg></button><p class="save-note"><span class="status-dot"></span> Seu progresso fica salvo neste aparelho</p><button id="resume-btn" class="resume-button" hidden>Continuar minha última partida <span>→</span></button></div>
     </section>
+    <section class="personal-start"><button id="destinations-btn">Explorar destinos <span>3 capítulos da sua jornada →</span></button><button id="photos-btn">Montar minhas fotos <span>Uma lembrança vira quebra-cabeça →</span></button></section>
     <section id="daily-challenge" class="daily-challenge" aria-label="Desafio de hoje"></section>
-    <section class="gallery-section" aria-labelledby="gallery-title"><div class="section-heading"><div><p class="eyebrow">PEQUENAS VIAGENS, PEÇA POR PEÇA</p><h2 id="gallery-title">Encontre o seu lugar</h2></div><span class="gallery-total">10 paisagens para explorar</span></div><div class="filters" id="filters" aria-label="Filtrar paisagens"></div><div class="gallery" id="gallery"></div></section>
+    <section class="gallery-section" aria-labelledby="gallery-title"><div class="section-heading"><div><p class="eyebrow">PEQUENAS VIAGENS, PEÇA POR PEÇA</p><h2 id="gallery-title">Encontre o seu lugar</h2></div><span class="gallery-total">10 paisagens e 3 extras</span></div><div class="filters" id="filters" aria-label="Filtrar paisagens"></div><div class="gallery" id="gallery"></div></section>
     <div class="home-bottom"><span><svg><use href="#leaf"/></svg> Feito para desconectar e se reconectar.</span><button class="text-button" id="credits-btn">Sobre as imagens <span>↗</span></button></div>
   </main><footer>horizonte. <span>Um lugar para encontrar as peças.</span></footer>
   <div class="mobile-playbar"><div><strong id="quick-scene">Lago esmeralda</strong><button id="quick-count" aria-label="Escolher quantidade de peças">20 peças ▾</button></div><button class="primary-button" id="quick-start">Montar <svg><use href="#arrow"/></svg></button></div>
@@ -60,5 +63,7 @@
 <dialog id="dialog"><button id="dialog-close" class="icon-button dialog-close" aria-label="Fechar"><svg><use href="#close"/></svg></button><div id="dialog-content"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div><button id="reward-toast" class="reward-toast" hidden></button><canvas id="drag-preview" width="168" height="168" hidden></canvas><div id="celebration" aria-hidden="true"></div>
 <input id="progress-file" type="file" accept=".json,application/json" hidden>
+<input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<aside id="coach" class="coach" aria-live="polite" hidden></aside>
 <script type="module" src="app.mjs"></script>
 </body></html>
