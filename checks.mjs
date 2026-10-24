@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {COUNTS,makePuzzle,pieceAt,levelFromXP,earnedBatchXP,completionBonus} from './dist/engine.mjs';
+import {dropGroup,neighbors,restoreLoose,snapRadius,xpForLevel,nextReward,unlockedBetween,dailyChallenge,colorFamily,regionMatches} from './dist/mechanics.mjs';
 for(const count of COUNTS){
  for(const ratio of [1.5,.8,4/3]){
   const p=makePuzzle(count,ratio,4581);
@@ -26,4 +27,30 @@ assert.equal(earnedBatchXP(10,10),0);
 assert.equal(completionBonus(1000),2000);
 assert.equal(levelFromXP(99).level,1);assert.equal(levelFromXP(100).level,2);
 assert.equal(levelFromXP(249).level,2);assert.equal(levelFromXP(250).level,3);
-console.log('PASS: all 14 piece counts across 3 image ratios; matching shapes; exact hit targets; deterministic resume; all 1000 XP batch boundaries; level progression.');
+const puzzle=makePuzzle(20,1.5,42),tolerance=snapRadius(puzzle,1);
+let drop=dropGroup(puzzle,[],[0],150,100,tolerance);
+assert.deepEqual(drop.anchored,[],'Dropping away from the target must keep the piece loose.');
+drop=dropGroup(puzzle,drop.groups,[1],156,98,tolerance);
+assert.equal(drop.joined,true,'Adjacent pieces with matching offsets must connect.');
+assert.deepEqual(new Set(drop.groups[0].ids),new Set([0,1]));
+drop=dropGroup(puzzle,drop.groups,[0,1],tolerance*.5,0,tolerance);
+assert.deepEqual(new Set(drop.anchored),new Set([0,1]),'A connected group must snap as one.');
+assert.equal(drop.groups.length,0);
+assert.equal(neighbors(puzzle,4,5),false,'The end of one row cannot join the start of the next.');
+drop=dropGroup(puzzle,[{ids:[0],dx:150,dy:100}],[2],151,101,tolerance);
+assert.equal(drop.joined,false,'Nonadjacent pieces must not join even at the same offset.');
+assert.equal(drop.groups.length,2);
+const restored=restoreLoose(puzzle,[{ids:[0,1,2],dx:150,dy:100}],new Set([2]));
+assert.deepEqual(restored[0].ids,[0,1]);
+assert.deepEqual(restoreLoose(puzzle,JSON.parse(JSON.stringify(restored)),new Set()),restored,'Loose groups survive save and resume.');
+assert.equal(earnedBatchXP(8,12),50,'A snapped group that crosses 10 must award one batch.');
+assert.equal(earnedBatchXP(19,41),150,'A large group must award exactly the crossed batches.');
+for(let level=1;level<=30;level++){assert.equal(levelFromXP(xpForLevel(level)).level,level);if(level>1)assert.equal(levelFromXP(xpForLevel(level)-1).level,level-1);}
+assert.equal(nextReward(1).id,'sand');assert.equal(nextReward(2).id,'gold');assert.equal(nextReward(20),null);
+assert.deepEqual(unlockedBetween(1,3).map(r=>r.id),['sand','gold']);
+assert.deepEqual(dailyChallenge('2026-10-23',10),dailyChallenge('2026-10-23',10));
+assert.notDeepEqual(dailyChallenge('2026-10-23',10),dailyChallenge('2026-10-24',10));
+assert.equal(colorFamily(25,60,180),'blue');assert.equal(colorFamily(40,130,25),'green');assert.equal(colorFamily(220,100,40),'warm');assert.equal(colorFamily(245,245,240),'light');assert.equal(colorFamily(20,20,20),'dark');
+assert.equal(regionMatches(puzzle.pieces[0],puzzle.rows,'0'),true);
+assert.equal(regionMatches(puzzle.pieces[19],puzzle.rows,'2'),true);
+console.log('PASS: exact piece counts and shapes; 1000 XP transitions; magnetic snapping and groups; save migration; reward thresholds; daily challenge; color and region filters.');
