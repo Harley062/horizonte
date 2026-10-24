@@ -1,5 +1,7 @@
 import {COUNTS,XP_BATCH,makePuzzle,tracePiece,shuffledPieceOrder,pieceAt,levelFromXP,earnedBatchXP,completionBonus,formatTime} from './engine.mjs';
 import {REWARDS,xpForLevel,nextReward,unlockedBetween,restoreLoose,snapRadius,dropGroup,colorFamily,regionMatches,dailyChallenge} from './mechanics.mjs';
+import {TableHistory} from './comfort.mjs';
+import {MAX_BACKUP_BYTES,serializeProgress,parseProgress,mergeProgress,progressSummary} from './progress.mjs';
 import {COMPACT_QUERY,SIDE_TRAY_QUERY,comfortZoom,cameraCenter,panAtCenter,restoreCamera} from './viewport.mjs';
 
 const $=id=>document.getElementById(id);
@@ -32,7 +34,9 @@ if(!Number.isFinite(state.xp)||state.xp<0)state.xp=0;
 let selected=0,count=20,filter='Todas',game=null,puzzle=null,picture=null,placed=new Set(),order=[],selection=null,page=0,edgesOnly=false,view='home',paused=false,showGhost=false,zoom=1,baseScale=1,pan={x:0,y:0},size={w:0,h:0},keyboardCell=0,hintId=null,hintUntil=0,toastTimer,drag=null,paintQueued=false;
 const canvas=$('board'),ctx=canvas.getContext('2d'),pageSize=24,imageCache=new Map(),pointerMap=new Map();
 let loose=[],pieceColors=[],colorFilter='all',regionFilter='all',suppressClickUntil=0,suppressedPiece=null,rewardTimer;
-let starting=false,cameraSaveTimer,movedControls=[];
+let starting=false,cameraSaveTimer,movedControls=[],pendingImport=null;
+const tableHistory=new TableHistory();
+state.traySize=state.traySize==='large'?'large':'standard';state.vibration=state.vibration!==false;
 const compactMedia=matchMedia(COMPACT_QUERY),sideTrayMedia=matchMedia(SIDE_TRAY_QUERY);
 const isCompact=()=>compactMedia.matches;
 const organizer=document.createElement('div');organizer.className='organizer-controls';organizer.id='organizer-controls';organizer.hidden=true;organizer.innerHTML='<select id="color-filter" aria-label="Filtrar peças por cor"><option value="all">Todas as cores</option><option value="blue">Azuis</option><option value="green">Verdes</option><option value="warm">Tons quentes</option><option value="light">Claras</option><option value="dark">Escuras</option></select><select id="region-filter" aria-label="Filtrar peças por região"><option value="all">Imagem inteira</option><option value="0">Parte de cima</option><option value="1">Centro</option><option value="2">Parte de baixo</option></select>';
@@ -74,7 +78,7 @@ async function startGame(index=selected,n=count,fresh=false,challengeDate=null){
   if(fresh||!session||session.placed.length>=n){session={scene:l.id,count:n,seed:Math.floor(Math.random()*4294967295),placed:[],elapsed:0,order:Array.from({length:n},(_,i)=>i),hints:0,challengeDate};state.sessions[key]=session;}
   game=session;puzzle=makePuzzle(n,im.naturalWidth/im.naturalHeight,session.seed);picture=im;placed=new Set(session.placed.filter(id=>Number.isInteger(id)&&id>=0&&id<n));order=shuffledPieceOrder(n,session.order,placed);game.order=order;game.placed=[...placed];selection=null;page=0;edgesOnly=false;showGhost=false;hintId=null;keyboardCell=0;zoom=1;pan={x:0,y:0};paused=false;view='game';state.last=key;selected=index;count=n;
   $('home-view').hidden=true;$('game-view').hidden=false;document.body.classList.add('playing');window.scrollTo(0,0);$('game-title').textContent=l.title;$('game-subtitle').textContent=`${n.toLocaleString('pt-BR')} peças`;$('reference-img').src=l.src;$('reference-panel').hidden=true;$('reference-btn').setAttribute('aria-pressed','false');$('reference-btn').querySelector('span').textContent='Imagem';$('edges-btn').setAttribute('aria-pressed','false');updateSoundLabel();$('board-tip').textContent='Selecione uma peça abaixo e toque no lugar dela';
-  loose=restoreLoose(puzzle,game.loose,placed);pieceColors=sampleColors();colorFilter='all';regionFilter='all';$('color-filter').value='all';$('region-filter').value='all';organizer.hidden=true;organizeButton.setAttribute('aria-expanded','false');
+  tableHistory.clear();loose=restoreLoose(puzzle,game.loose,placed);pieceColors=sampleColors();colorFilter='all';regionFilter='all';$('color-filter').value='all';$('region-filter').value='all';organizer.hidden=true;organizeButton.setAttribute('aria-expanded','false');
   if(game.challengeDate)$('game-subtitle').textContent+=` · Desafio diário`;
   resize();const camera=restoreCamera(puzzle,game.camera,baseScale,isCompact());zoom=camera.zoom;pan=camera.pan;clampPan();renderTray();updateProgress();applyStyles();save();
   if(!state.helpSeen){state.helpSeen=true;save();showHelp();}
@@ -83,12 +87,13 @@ async function startGame(index=selected,n=count,fresh=false,challengeDate=null){
 $('start-btn').onclick=()=>startSelected();$('quick-start').onclick=()=>startSelected();$('quick-count').onclick=()=>showCounts();$('resume-btn').onclick=()=>{const s=state.sessions[state.last];if(s)startGame(landscapes.findIndex(l=>l.id===s.scene),s.count,false,s.challengeDate??null);};
 function goHome(){cancelDrag();if(view==='game')saveGame();view='home';paused=false;$('game-view').hidden=true;$('home-view').hidden=false;document.body.classList.remove('playing');chooseScene(selected);chooseCount(count);updateHome();window.scrollTo(0,0);}
 $('back-btn').onclick=goHome;
-function saveGame(){if(!game)return;game.placed=[...placed];game.order=order;game.loose=loose.map(g=>({ids:[...g.ids],dx:g.dx,dy:g.dy}));if(puzzle&&baseScale>0){const center=cameraCenter(puzzle,baseScale*zoom,pan);game.camera={zoom,x:center.x,y:center.y,view:isCompact()?'compact':'wide'};}save();}
+function saveGame(){if(!game)return;game.updatedAt=Date.now();game.placed=[...placed];game.order=order;game.loose=loose.map(g=>({ids:[...g.ids],dx:g.dx,dy:g.dy}));if(puzzle&&baseScale>0){const center=cameraCenter(puzzle,baseScale*zoom,pan);game.camera={zoom,x:center.x,y:center.y,view:isCompact()?'compact':'wide'};}save();}
 function updateProgress(){const n=placed.size,pct=Math.round(n/puzzle.count*100),next=XP_BATCH-n%XP_BATCH,left=puzzle.count-n;$('placed-label').textContent=`${n} / ${puzzle.count.toLocaleString('pt-BR')}`;$('progress-percent').textContent=`${pct}%`;$('progress-bar').style.width=`${pct}%`;$('remaining-label').textContent=`${left.toLocaleString('pt-BR')} ${left===1?'restante':'restantes'}`;$('timer').textContent=formatTime(game.elapsed);$('progress-label').textContent=n===0?'Cada peça, uma descoberta.':n===puzzle.count?'Seu horizonte está completo.':`${next} ${next===1?'peça':'peças'} para o próximo bônus de XP`;$('board').setAttribute('aria-label',`Tabuleiro: ${n} de ${puzzle.count} peças. ${puzzle.cols} colunas e ${puzzle.rows} linhas. Selecione uma peça abaixo e use as setas e Enter, ou toque no local para encaixar.`);}
 function remaining(){return order.filter(id=>!placed.has(id)&&(!edgesOnly||puzzle.pieces[id].border)&&(colorFilter==='all'||pieceColors[id]===colorFilter)&&regionMatches(puzzle.pieces[id],puzzle.rows,regionFilter));}
 function sampleColors(){const small=document.createElement('canvas');small.width=puzzle.cols*3;small.height=puzzle.rows*3;const c=small.getContext('2d',{willReadFrequently:true});c.drawImage(picture,0,0,small.width,small.height);const data=c.getImageData(0,0,small.width,small.height).data;return puzzle.pieces.map(p=>{let r=0,g=0,b=0;for(let y=0;y<3;y++)for(let x=0;x<3;x++){const off=((p.row*3+y)*small.width+p.col*3+x)*4;r+=data[off];g+=data[off+1];b+=data[off+2];}return colorFamily(r/9,g/9,b/9);});}
 function looseFor(id){return loose.find(g=>g.ids.includes(id));}
 function renderTray(){
+ $('undo-btn').disabled=!tableHistory.size;if($('tools-undo'))$('tools-undo').disabled=!tableHistory.size;if($('tools-collect'))$('tools-collect').disabled=!loose.length;
  const list=remaining(),pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.min(Math.max(0,page),pages-1);const visible=list.slice(page*pageSize,(page+1)*pageSize);
  $('pieces').replaceChildren();
  for(const id of visible){const group=looseFor(id),b=document.createElement('button');b.className='piece-button'+(group?' is-on-table':'');b.dataset.id=id;b.setAttribute('aria-pressed',String(selection===id));b.setAttribute('aria-label',`Peça disponível ${visible.indexOf(id)+1}${puzzle.pieces[id].border?', borda':''}${group?`, na mesa, grupo de ${group.ids.length}`:''}`);const c=document.createElement('canvas');c.width=168;c.height=168;b.append(c);if(group&&group.ids.length>1){const label=document.createElement('span');label.className='piece-number';label.textContent=`${group.ids.length} juntas`;b.append(label);}drawThumbnail(c,puzzle.pieces[id]);$('pieces').append(b);}
@@ -128,7 +133,7 @@ function toggleReference(){showGhost=!showGhost;$('reference-panel').hidden=isCo
 $('reference-btn').onclick=()=>{if(isCompact())showReference();else toggleReference();};
 function atClient(clientX,clientY){const r=canvas.getBoundingClientRect(),t=transform();return pieceAt(puzzle,(clientX-r.left-t.x)/t.s,(clientY-r.top-t.y)/t.s);}
 function placeAt(id){if(selection===null||id<0)return;if(id!==selection){toast('Aproxime a peça do seu encaixe ou conecte-a a uma vizinha.');return;}placePieces(looseFor(id)?.ids??[id]);}
-function placePieces(ids){if(paused)return;ids=ids.filter(id=>!placed.has(id));if(!ids.length)return;const before=placed.size;ids.forEach(id=>placed.add(id));loose=loose.filter(g=>!g.ids.some(id=>placed.has(id)));selection=null;hintId=null;$('board-tip').textContent=ids.length>1?`${ids.length} peças encaixadas juntas!`:'Encaixou! Escolha sua próxima peça.';sound();navigator.vibrate?.(8);snapFeedback(ids);updateProgress();const xp=earnedBatchXP(before,placed.size);if(xp)addXP(xp,'Bônus de encaixes');
+function placePieces(ids){if(paused)return;ids=ids.filter(id=>!placed.has(id));if(!ids.length)return;const before=placed.size;tableHistory.clear();ids.forEach(id=>placed.add(id));loose=loose.filter(g=>!g.ids.some(id=>placed.has(id)));selection=null;hintId=null;$('board-tip').textContent=ids.length>1?`${ids.length} peças encaixadas juntas!`:'Encaixou! Escolha sua próxima peça.';sound();if(state.vibration)navigator.vibrate?.(8);snapFeedback(ids);updateProgress();const xp=earnedBatchXP(before,placed.size);if(xp)addXP(xp,'Bônus de encaixes');
  const day=localDay();if(state.daily.date!==day)state.daily={date:day,pieces:0,rewarded:false};state.daily.pieces+=ids.length;if(state.daily.pieces>=20&&!state.daily.rewarded){state.daily.rewarded=true;addXP(50,'Meta diária concluída');}
  if(puzzle.pieces.filter(p=>p.border).every(p=>placed.has(p.id)))unlock('border');
  renderTray();$('selection-status').textContent=placed.size===puzzle.count?'Paisagem concluída!':ids.length>1?`${ids.length} peças encaixadas juntas!`:'Encaixou! Escolha outra peça.';requestPaint();saveGame();if(placed.size===puzzle.count)finish();
@@ -156,7 +161,7 @@ function updateDrag(e){if(!drag||e.pointerId!==drag.pointerId)return;const dx=e.
 }
 window.addEventListener('pointermove',updateDrag);
 window.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pointerId)return;updateDrag(e);if(!drag)return;const moving=drag;drag=null;$('drag-preview').hidden=true;
- if(moving.active){suppressClickUntil=Date.now()+350;suppressedPiece=moving.id??null;if(moving.overBoard){const result=dropGroup(puzzle,loose,moving.ids,moving.dx,moving.dy,snapRadius(puzzle,transform().s));loose=result.groups;if(result.anchored.length)placePieces(result.anchored);else{selection=moving.ids[0];if(result.joined){toast(`${result.ids.length} peças conectadas! Leve o grupo até seu lugar.`);sound();navigator.vibrate?.(6);}else $('board-tip').textContent='Junte peças vizinhas ou leve-as ao seu encaixe';renderTray();saveGame();}}requestPaint();}
+ if(moving.active){suppressClickUntil=Date.now()+350;suppressedPiece=moving.id??null;if(moving.overBoard){const result=dropGroup(puzzle,loose,moving.ids,moving.dx,moving.dy,snapRadius(puzzle,transform().s));if(!result.anchored.length)tableHistory.record(loose,result.groups);loose=result.groups;if(result.anchored.length)placePieces(result.anchored);else{selection=moving.ids[0];if(result.joined){toast(`${result.ids.length} peças conectadas! Leve o grupo até seu lugar.`);sound();if(state.vibration)navigator.vibrate?.(6);}else $('board-tip').textContent='Junte peças vizinhas ou leve-as ao seu encaixe';renderTray();saveGame();}}requestPaint();}
  else if(moving.kind==='group'){selection=moving.ids[0];renderTray();requestPaint();}
 });
 window.addEventListener('pointercancel',()=>{suppressClickUntil=Date.now()+350;suppressedPiece=drag?.id??null;cancelDrag();});
@@ -166,16 +171,16 @@ $('sound-btn').onclick=()=>{state.sound=!state.sound;updateSoundLabel();save();s
 function restoreControls(){for(const {el,marker,hidden} of movedControls){marker.replaceWith(el);el.hidden=hidden;}movedControls=[];}
 function putControl(el,target){const marker=document.createComment('control home');el.before(marker);movedControls.push({el,marker,hidden:el.hidden});target.append(el);el.hidden=false;}
 function openDialog(html,kind='general'){cancelDrag();restoreControls();paused=view==='game';$('dialog').dataset.kind=kind;$('dialog-content').innerHTML=html;$('dialog').scrollTop=0;if(!$('dialog').open)$('dialog').showModal();}
-function closeDialog(){restoreControls();$('dialog').close();paused=false;requestPaint();}
+function closeDialog(){pendingImport=null;restoreControls();$('dialog').close();paused=false;requestPaint();}
 $('dialog-close').onclick=closeDialog;$('dialog').addEventListener('close',()=>{restoreControls();paused=false;requestPaint();});$('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){const r=$('dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
 function showCounts(){openDialog(`<h2>Seu próximo desafio</h2><p class="sheet-description">Escolha a quantidade de peças. Todas as paisagens estão disponíveis.</p><div class="count-sheet">${COUNTS.map(n=>`<button data-action="count" data-count="${n}" aria-pressed="${n===count}">${n.toLocaleString('pt-BR')}</button>`).join('')}</div>`,'counts');}
-function showTools(){openDialog(`<h2>Organizar peças</h2><p class="sheet-description">Encontre uma parte de cada vez.</p><div id="tools-filters"></div><div class="sheet-section"><h3>Na bandeja</h3><div class="sheet-actions" id="tools-basics"></div></div><div class="sheet-section"><div class="sheet-actions" id="tools-sound"><button data-action="help">Como jogar</button></div></div><button class="primary-button" id="tools-apply" data-action="close">Ver peças ${icon('arrow')}</button>`,'tools');putControl(organizer,$('tools-filters'));putControl($('edges-btn'),$('tools-basics'));const shuffle=$('shuffle-btn');if(!shuffle.querySelector('span'))shuffle.insertAdjacentHTML('beforeend','<span>Embaralhar</span>');putControl(shuffle,$('tools-basics'));updateSoundLabel();putControl($('sound-btn'),$('tools-sound'));renderTray();}
+function showTools(){openDialog(`<h2>Organizar peças</h2><p class="sheet-description">Encontre uma parte de cada vez.</p><div id="tools-filters"></div><div class="sheet-section"><h3>Na bandeja</h3><div class="sheet-actions" id="tools-basics"></div></div><div class="sheet-section"><h3>Na mesa</h3><div class="sheet-actions"><button id="tools-undo" data-action="undo-loose">↶ Desfazer movimento</button><button id="tools-collect" data-action="collect-loose">Recolher peças soltas</button></div></div><div class="sheet-section"><div class="sheet-actions" id="tools-sound"><button data-action="settings">Ajustes e progresso</button></div></div><button class="primary-button" id="tools-apply" data-action="close">Ver peças ${icon('arrow')}</button>`,'tools');putControl(organizer,$('tools-filters'));putControl($('edges-btn'),$('tools-basics'));const shuffle=$('shuffle-btn');if(!shuffle.querySelector('span'))shuffle.insertAdjacentHTML('beforeend','<span>Embaralhar</span>');putControl(shuffle,$('tools-basics'));updateSoundLabel();putControl($('sound-btn'),$('tools-sound'));renderTray();}
 function showReference(){const l=landscapes[selected];openDialog(`<h2>Olhe o horizonte</h2><p class="sheet-description">${l.title}</p><img class="reference-full" src="${l.src}" alt="Imagem completa de ${l.title}"><button class="primary-button" data-action="close">Voltar à montagem ${icon('arrow')}</button><button class="dialog-secondary" data-action="reference-ghost">${showGhost?'Ocultar':'Mostrar'} imagem suave no tabuleiro</button>`,'reference');}
 function navigateBoard(x,y){zoom=Math.max(zoom,comfortZoom(puzzle,baseScale),1.8);pan=panAtCenter(puzzle,baseScale*zoom,x,y);clampPan();requestPaint();saveGame();closeDialog();}
 function showMap(){const labels=['Canto superior esquerdo','Parte de cima','Canto superior direito','Lado esquerdo','Centro','Lado direito','Canto inferior esquerdo','Parte de baixo','Canto inferior direito'];openDialog(`<h2>Explore o tabuleiro</h2><p class="sheet-description">Toque na imagem ou escolha uma região. A moldura mostra onde você está.</p><canvas class="navigation-map" id="navigation-map" width="600" height="${Math.round(600*puzzle.height/puzzle.width)}" role="img" aria-label="Mapa da paisagem e região visível"></canvas><div class="map-directions">${labels.map((label,i)=>`<button data-action="navigate" data-x="${(i%3+.5)/3}" data-y="${(Math.floor(i/3)+.5)/3}">${label}</button>`).join('')}</div><button class="dialog-secondary" data-action="close">Voltar à montagem</button>`,'map');const map=$('navigation-map');map.style.width=`min(100%, ${(sideTrayMedia.matches?35:40)*puzzle.width/puzzle.height}dvh)`;const c=map.getContext('2d'),t=transform(),factor=map.width/puzzle.width;c.drawImage(picture,0,0,map.width,map.height);const x=Math.max(0,-t.x/t.s),y=Math.max(0,-t.y/t.s),right=Math.min(puzzle.width,(size.w-t.x)/t.s),bottom=Math.min(puzzle.height,(size.h-t.y)/t.s);c.fillStyle='#fffdf72e';c.fillRect(x*factor,y*factor,(right-x)*factor,(bottom-y)*factor);c.strokeStyle=boardColors.ink;c.lineWidth=7;c.strokeRect(x*factor,y*factor,(right-x)*factor,(bottom-y)*factor);c.strokeStyle='#fffdf7';c.lineWidth=3;c.strokeRect(x*factor,y*factor,(right-x)*factor,(bottom-y)*factor);map.onclick=e=>{const r=map.getBoundingClientRect();navigateBoard((e.clientX-r.left)/r.width*puzzle.width,(e.clientY-r.top)/r.height*puzzle.height);};}
 function showHelp(){openDialog(`<span class="dialog-art">${icon('puzzle')}</span><h2>Encontre seu ritmo.</h2><p class="dialog-intro">Sem pressa e sem limite de tempo.</p><div class="instruction"><span>1</span><div><strong>Escolha uma peça</strong><p>Toque na peça e depois no lugar dela, ou arraste até o encaixe. Peças vizinhas se juntam.</p></div></div><div class="instruction"><span>2</span><div><strong>Aproxime e explore</strong><p>Use + e − ou dois dedos para o zoom. Arraste o fundo para mover a mesa. O Mapa leva você direto a uma região.</p></div></div><div class="instruction"><span>3</span><div><strong>Monte por partes</strong><p>Em Organizar, separe bordas, cores e regiões. Em Imagem, consulte a paisagem completa.</p></div></div><details class="journey-disclosure"><summary>Como ganho XP?</summary><p>A cada 10 encaixes, você recebe 50 XP. Complete paisagens para ganhar bônus e liberar estilos. O desafio diário rende mais 100 XP na primeira conclusão do dia.</p></details><button class="primary-button" data-action="close">Vamos montar ${icon('arrow')}</button>`,'help');}
 document.querySelectorAll('.help-open').forEach(b=>b.onclick=showHelp);
-$('pause-btn').onclick=()=>{saveGame();openDialog(`<span class="dialog-art">${icon('leaf')}</span><h2>Uma pausa na pausa.</h2><p class="dialog-intro">Seu horizonte espera por você.<br>${placed.size} de ${puzzle.count} peças · ${formatTime(game.elapsed)}</p><button class="primary-button" data-action="close">Continuar a montar ${icon('arrow')}</button><button class="dialog-secondary" data-action="home">Salvar e voltar às paisagens</button>`);};
+$('pause-btn').onclick=()=>{saveGame();openDialog(`<span class="dialog-art">${icon('leaf')}</span><h2>Uma pausa na pausa.</h2><p class="dialog-intro">Seu horizonte espera por você.<br>${placed.size} de ${puzzle.count} peças · ${formatTime(game.elapsed)}</p><button class="primary-button" data-action="close">Continuar a montar ${icon('arrow')}</button><button class="dialog-secondary" data-action="settings">Ajustes e progresso</button><button class="dialog-secondary" data-action="home">Salvar e voltar às paisagens</button>`);};
 function applyStyles(){const level=levelFromXP(state.xp).level;const theme=REWARDS.find(r=>r.id===state.style.theme&&r.kind==='theme'&&r.level<=level);const frame=REWARDS.find(r=>r.id===state.style.frame&&r.kind==='frame'&&r.level<=level);state.style.theme=theme?.id??'garden';state.style.frame=frame?.id??'natural';$('board-stage').dataset.theme=state.style.theme;requestPaint();}
 function rewardPreview(r){return `<span class="reward-preview" data-reward="${r.id}">${icon(r.kind==='medal'?'trophy':r.kind==='frame'?'mountain':'leaf')}</span>`;}
 function showJourney(){if(isCompact()){showCompactJourney();return;}const l=levelFromXP(state.xp),today=state.daily.date===localDay()?state.daily.pieces:0,next=nextReward(l.level),top=$('dialog').open?$('dialog').scrollTop:0;
@@ -195,6 +200,14 @@ $('credits-btn').onclick=()=>openDialog(`<h2>Paisagens que inspiram</h2><p>Sete 
 function celebrate(n=45){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#BFE4D2','#F6C76B','#FBE8E1','#2B8A68'];for(let i=0;i<n;i++){const c=document.createElement('span');c.className='confetti';c.style.left=`${Math.random()*100}%`;c.style.background=colors[i%4];c.style.animationDelay=`${Math.random()*.5}s`;$('celebration').append(c);setTimeout(()=>c.remove(),4500);}}
 function finish(){const l=landscapes[selected],bonus=completionBonus(puzzle.count);addXP(bonus,'Paisagem concluída');let dailyBonus=0;if(game.challengeDate===localDay()&&state.dailyChallengeDone!==localDay()){state.dailyChallengeDone=localDay();dailyBonus=100;addXP(100,'Desafio diário concluído');}const prev=state.completed[l.id];state.completed[l.id]={count:Math.max(prev?.count||0,puzzle.count),best:prev?Math.min(prev.best,game.elapsed):game.elapsed};unlock('first');if(puzzle.count>=100)unlock('hundred');if(puzzle.count>=500)unlock('fivehundred');if(puzzle.count===1000)unlock('thousand');if(Object.keys(state.completed).length===10)unlock('all');game.placed=[...placed];save();celebrate();sound(true);const level=levelFromXP(state.xp),next=nextReward(level.level);setTimeout(()=>{if(view!=='game'||game.placed.length!==puzzle.count)return;openDialog(`<span class="dialog-art">${icon('trophy')}</span><h2>Você encontrou seu horizonte.</h2><p class="dialog-intro">Cada pequena peça levou você até aqui.<br>Bônus de conclusão: <strong>+${bonus} XP</strong>${dailyBonus?'<br>Desafio diário: <strong>+100 XP</strong>':''} · Nível ${level.level}</p><img class="win-photo" src="${l.src}" alt="${l.title}"><div class="win-stats"><span><strong>${puzzle.count}</strong>peças</span><span><strong>${formatTime(game.elapsed)}</strong>no seu tempo</span></div>${next?`<p class="dialog-intro">Seu próximo prêmio: ${next.title}, no nível ${next.level}.</p>`:''}<button class="primary-button" data-action="next">Explorar a próxima paisagem ${icon('arrow')}</button><button class="dialog-secondary" data-action="journey">Ver minhas recompensas</button><button class="dialog-secondary" data-action="home">Voltar à coleção</button>`);},650);}
 $('dialog-content').onclick=e=>{const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;
+ if(action==='settings'){showSettings();return;}
+ if(action==='tray-size'){setTraySize(b.dataset.size);return;}
+ if(action==='undo-loose'){undoLoose();return;}
+ if(action==='collect-loose'){collectLoose();return;}
+ if(action==='export-progress'){exportProgress();return;}
+ if(action==='import-progress'){requestImport();return;}
+ if(action==='confirm-import'){confirmImport();return;}
+ if(action==='restore-import'){restoreImport();return;}
  if(action==='style'){const reward=REWARDS.find(r=>r.id===b.dataset.style&&r.level<=levelFromXP(state.xp).level);if(reward){const styles=$('dialog').dataset.kind==='styles',top=$('dialog').scrollTop;state.style[reward.kind]=reward.id;applyStyles();save();styles?showStyles():showJourney();$('dialog').scrollTop=top;$('dialog-content').querySelector(`[data-style="${reward.id}"]`)?.focus({preventScroll:true});toast(`${reward.title} equipada`);}return;}
  if(action==='natural-frame'){const styles=$('dialog').dataset.kind==='styles',top=$('dialog').scrollTop;state.style.frame='natural';applyStyles();save();styles?showStyles():showJourney();$('dialog').scrollTop=top;toast('Moldura natural equipada');return;}
  if(action==='journey'){showJourney();return;}
@@ -209,4 +222,78 @@ let lastTick=performance.now(),pendingSeconds=0;
 setInterval(()=>{const now=performance.now(),delta=Math.min(2,(now-lastTick)/1000);lastTick=now;if(view==='game'&&!paused&&!document.hidden&&placed.size<puzzle.count){pendingSeconds+=delta;const sec=Math.floor(pendingSeconds);if(sec){game.elapsed+=sec;pendingSeconds-=sec;$('timer').textContent=formatTime(game.elapsed);if(Math.floor(game.elapsed)%5===0)saveGame();}}},500);
 document.addEventListener('visibilitychange',()=>{lastTick=performance.now();if(document.hidden)saveGame();});window.addEventListener('pagehide',saveGame);
 const lastSession=state.last&&state.sessions[state.last],lastIndex=lastSession?landscapes.findIndex(l=>l.id===lastSession.scene):-1;
-if(lastIndex>=0&&lastSession.placed.length<lastSession.count){chooseScene(lastIndex);chooseCount(lastSession.count);}else chooseCount(20);updateHome();
+if(lastIndex>=0&&lastSession.placed.length<lastSession.count){chooseScene(lastIndex);chooseCount(lastSession.count);}else chooseCount(20);applyComfort();updateHome();
+
+function applyComfort(){document.body.dataset.pieceSize=state.traySize==='large'?'large':'standard';}
+function setTraySize(value){
+ state.traySize=value==='large'?'large':'standard';applyComfort();save();
+ document.querySelectorAll('[data-action="tray-size"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===state.traySize)));
+ $('pieces').scrollLeft=0;$('pieces').scrollTop=0;requestPaint();
+}
+function undoLoose(){
+ cancelDrag();const previous=tableHistory.undo(puzzle,placed);if(previous===null)return;
+ loose=previous;selection=null;hintId=null;renderTray();requestPaint();saveGame();toast('Movimento desfeito. Seus encaixes continuam no lugar.');
+}
+function collectLoose(){
+ if(!loose.length)return;cancelDrag();const total=loose.reduce((sum,g)=>sum+g.ids.length,0);
+ tableHistory.record(loose,[]);loose=[];selection=null;hintId=null;page=0;renderTray();$('pieces').scrollLeft=0;$('pieces').scrollTop=0;requestPaint();saveGame();
+ toast(`${total} ${total===1?'peça recolhida':'peças recolhidas'}. Use Desfazer para voltar.`);
+}
+$('undo-btn').onclick=undoLoose;
+$('settings-btn').onclick=()=>showSettings();
+function hasImportBackup(){try{return !!localStorage.getItem('horizonte-before-import');}catch{return false;}}
+function showSettings(error=''){
+ pendingImport=null;
+ openDialog(`<h2>Do seu jeito</h2><p class="sheet-description">Mais conforto para montar no seu ritmo.</p><label class="setting-label">Tamanho das peças na bandeja</label><div class="size-options"><button data-action="tray-size" data-size="standard" aria-pressed="${state.traySize!=='large'}">Padrão</button><button data-action="tray-size" data-size="large" aria-pressed="${state.traySize==='large'}">Maiores</button></div><p class="settings-note">Aumenta as peças disponíveis sem mudar a dificuldade da partida.</p><label class="toggle-setting" for="sound-setting"><span>Sons de encaixe</span><input id="sound-setting" type="checkbox" ${state.sound?'checked':''}></label><label class="toggle-setting" for="vibration-setting"><span>Vibração ao encaixar</span><input id="vibration-setting" type="checkbox" ${state.vibration?'checked':''}></label><div class="sheet-section"><h3>Leve sua jornada com você</h3><p class="settings-note">Salve um arquivo e importe no site ou no aplicativo do outro aparelho.</p><div class="transfer-actions"><button id="export-progress" data-action="export-progress">Salvar progresso em arquivo ↓</button><button id="import-progress" data-action="import-progress">Trazer progresso de outro aparelho ↑</button>${hasImportBackup()?'<button id="restore-import" data-action="restore-import">Desfazer a última importação</button>':''}</div><p id="progress-error" class="import-error" role="alert" hidden></p></div><button class="primary-button" data-action="close">${view==='game'?'Voltar à montagem':'Pronto'} ${icon('arrow')}</button><button class="dialog-secondary" data-action="help">Como jogar</button><p class="settings-version">Horizonte · 1.1</p>`,'settings');
+ $('sound-setting').onchange=e=>{state.sound=e.target.checked;updateSoundLabel();save();sound();};
+ $('vibration-setting').onchange=e=>{state.vibration=e.target.checked;save();if(state.vibration)navigator.vibrate?.(8);};
+ if(error){$('progress-error').textContent=error;$('progress-error').hidden=false;}
+}
+function transferError(error){
+ const message=error?.message||'Não foi possível abrir este progresso.';
+ if($('progress-error')){$('progress-error').textContent=message;$('progress-error').hidden=false;}
+ else showSettings(message);
+}
+function exportProgress(){
+ try{
+  if(view==='game')saveGame();const text=serializeProgress(state);
+  if(typeof window.HorizonteAndroid?.exportProgress==='function'){window.HorizonteAndroid.exportProgress(text);return;}
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');
+  a.href=url;a.download=`horizonte-progresso-${localDay()}.json`;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  toast('Arquivo de progresso preparado. Guarde-o para levar sua jornada.');
+ }catch(error){transferError(error);}
+}
+function requestImport(){
+ if(typeof window.HorizonteAndroid?.importProgress==='function')window.HorizonteAndroid.importProgress();
+ else {$('progress-file').value='';$('progress-file').click();}
+}
+function previewProgress(text){
+ try{
+  pendingImport=parseProgress(text);const summary=progressSummary(pendingImport),level=levelFromXP(summary.xp).level;
+  openDialog(`<h2>Progresso encontrado</h2><p class="sheet-description">Confira sua jornada antes de trazer para este aparelho.</p><div class="import-summary"><div><strong>${level}</strong><span>nível no arquivo</span></div><div><strong>${summary.xp.toLocaleString('pt-BR')}</strong><span>XP no arquivo</span></div><div><strong>${summary.completed}/10</strong><span>paisagens concluídas</span></div><div><strong>${summary.active}</strong><span>partidas em andamento</span></div></div><p class="settings-note">Vamos preservar o maior XP e a montagem mais avançada de cada partida. Seus ajustes de som e tamanho continuam como estão.</p><p class="settings-note">Uma cópia do progresso atual ficará guardada para desfazer a importação.</p><p id="progress-error" class="import-error" role="alert" hidden></p><button id="confirm-import" class="primary-button" data-action="confirm-import">Combinar progressos ${icon('arrow')}</button><button class="dialog-secondary" data-action="settings">Cancelar e voltar</button>`,'import-preview');
+ }catch(error){pendingImport=null;transferError(error);}
+}
+$('progress-file').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{if(file.size>MAX_BACKUP_BYTES)throw new Error('Escolha um arquivo de progresso de até 4 MB.');previewProgress(await file.text());}catch(error){transferError(error);}finally{e.target.value='';}
+};
+window.addEventListener('horizonte-progress-file',e=>previewProgress(e.detail));
+window.addEventListener('horizonte-native-export',e=>{if(e.detail?.ok)toast('Arquivo de progresso salvo. Sua jornada está pronta para levar.');else if(!e.detail?.cancelled)transferError(new Error('Não foi possível salvar o arquivo. Tente novamente.'));});
+function replaceProgress(next,keepBackup=true){
+ const data=JSON.stringify(next);if(keepBackup)localStorage.setItem('horizonte-before-import',serializeProgress(state));
+ localStorage.setItem('horizonte-v1',data);
+ clearTimeout(cameraSaveTimer);cancelDrag();closeDialog();
+ for(const key of Object.keys(state))delete state[key];Object.assign(state,next);
+ game=null;puzzle=null;picture=null;loose=[];selection=null;tableHistory.clear();view='home';$('reward-toast').hidden=true;
+ const last=state.last&&state.sessions[state.last];if(last){selected=Math.max(0,landscapes.findIndex(l=>l.id===last.scene));count=last.count;}
+ applyComfort();goHome();
+}
+function confirmImport(){
+ if(!pendingImport)return;
+ try{if(view==='game')saveGame();replaceProgress(mergeProgress(state,pendingImport));toast('Progressos combinados. Sua jornada pode continuar.');}
+ catch(error){transferError(new Error('Não foi possível guardar o progresso com segurança. Exporte o atual e tente novamente.'));}
+}
+function restoreImport(){
+ try{const before=parseProgress(localStorage.getItem('horizonte-before-import')||'');replaceProgress(before,false);localStorage.removeItem('horizonte-before-import');toast('Progresso anterior à importação restaurado.');}
+ catch(error){transferError(error);}
+}

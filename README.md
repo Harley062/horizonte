@@ -20,6 +20,16 @@ Arraste uma peça para cima para levantá-la da bandeja. Deslize para os lados p
 
 ## Uso no celular
 
+Na versão 1.1, “Ajustes e progresso” permite escolher peças maiores na bandeja e controlar a vibração separadamente dos sons. O botão Desfazer recupera os últimos movimentos de peças soltas; os encaixes e o XP ficam preservados. Em Organizar, “Recolher peças soltas” devolve peças e grupos à bandeja e também pode ser desfeito. O histórico de desfazer cobre até 20 movimentos da partida aberta.
+
+## Levar o progresso para outro aparelho
+
+Em “Ajustes e progresso”, use “Salvar progresso em arquivo”. Abra o site ou o aplicativo no outro aparelho, escolha “Trazer progresso de outro aparelho” e selecione esse JSON. A tela de conferência mostra nível, XP, paisagens concluídas e partidas em andamento antes de combinar os dados. O Android usa seu seletor de documentos, sem exigir acesso geral aos arquivos.
+
+A combinação mantém o maior XP, conquistas e as partidas mais avançadas; não soma pontuações de cópias da mesma jornada. Os ajustes locais de som, vibração e tamanho são preservados. Uma partida reiniciada não é substituída por um registro antigo já concluído. A opção “Desfazer a última importação” restaura a cópia anterior deste aparelho. Arquivos inválidos são recusados sem alterar as partidas. A transferência é manual e funciona offline; não há sincronização por conta.
+
+## Layout da montagem
+
 O início mostra a paisagem e as quantidades principais sem uma longa apresentação. O botão fixo inferior permite escolher entre as 14 quantidades e começar ou retomar a partida.
 
 Na montagem, os controles ficam fora do tabuleiro. Imagem, Mapa e Organizar abrem painéis; os filtros ativos ficam indicados no botão Organizar. A referência também pode aparecer suavemente atrás das peças. O mapa mostra a região visível e permite ir diretamente a outra parte da paisagem.
@@ -51,11 +61,14 @@ Abra http://localhost:4173 no navegador. Para acessar pelo celular na mesma rede
 
 ```text
 node checks.mjs
+node comfort-checks.mjs
 ```
 
 As verificações cobrem as 14 contagens em três proporções de imagem, encaixes correspondentes, reconstrução a partir da semente, limites de posição, 1.000 transições de XP, limites dos níveis, união e encaixe magnético de grupos, retomada das peças soltas, filtros e escolha diária determinística. No navegador com tela de 390 × 844, foram verificados arraste e união de duas peças, encaixe do grupo, retomada após recarga, XP na décima peça, bloqueio e equipamento das recompensas, conclusão e repetição do desafio diário sem duplicar bônus e filtros em uma partida de 1.000 peças. O arraste foi exercitado com ponteiro de mouse; os gestos de toque ainda precisam de uma verificação em celular físico.
 
 A revisão de usabilidade acrescentou verificações de zoom confortável, restauração da câmera e geometria após rotação. Foram inspecionadas telas de 320 × 568, 390 × 844, 430 × 932, 844 × 390 e 1280 × 900. Nos fluxos móveis foram exercitados encaixe por seleção e toque, arraste com mouse, filtros combinados, ajuda, consulta de imagem, imagem suave, mapa, troca de páginas, personalização, pausa e retomada de uma partida de 1.000 peças após recarga. Nenhum erro ou aviso apareceu no console durante esses fluxos. A área útil real também depende das barras do navegador e das margens seguras do aparelho.
+
+Na versão 1.1, foram exercitados no navegador os tamanhos maiores em 320 × 568, 390 × 844 e 844 × 390, desfazer e recolher sem mudar encaixes ou XP, exportação, importação, arquivo inválido e restauração. O arquivo realmente exportado pelo Android foi importado pelo navegador, preservando 50 XP e dez encaixes. No emulador Android 16, a atualização do APK 1.0 para 1.1 preservou os dados; os testes também verificaram leitura e escrita pelo seletor de documentos, conferência, combinação sem duplicar XP, restauração e arraste por eventos de toque com desfazer e recolhimento. Ainda falta validação em aparelhos físicos.
 
 ## Imagens
 
@@ -63,4 +76,4 @@ Sete fotografias foram obtidas do Pexels. Autores e páginas originais estão na
 
 As três paisagens `alpine.png`, `tropical.png` e `sakura.png` foram criadas com a ferramenta integrada de geração de imagens da OpenAI, sem usar a API ou uma chave do usuário. As instruções finais usadas estão em `image-prompts.json`. Os arquivos finais estão em `dist/assets/` e são distribuídos junto deste projeto.
 
-Esta versão é um jogo para navegador com layout para celular. Não inclui um pacote nativo para lojas Android ou iOS.
+O jogo para navegador também é empacotado no aplicativo Android Horizonte 1.1.0 para instalação direta, com os mesmos recursos locais. A publicação em lojas Android e iOS é uma etapa separada.
