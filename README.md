@@ -1,6 +1,14 @@
 # Horizonte
 
 
+## Versão 1.3.2 — 160 imagens para descobrir
+
+A biblioteca ganhou 60 imagens livres: 20 paisagens, 20 animais, 10 flores e 10 de outros temas. No total, são 50 paisagens, 50 animais, 30 flores e 30 imagens de cidades, espaço, fundo do mar e cores e formas. As 100 anteriores continuam presentes, com seus IDs e posições internos preservados. As três paisagens de nível continuam com a progressão original; todas as 60 adições estão livres desde o início.
+
+O seletor de tema inclui Novidades (60). As imagens novas aparecem primeiro na galeria de temas misturados, sem trocar os índices das partidas salvas. A busca reconhece nome, tema, local e tags. Todas as 160 imagens aceitam as 14 quantidades de 20 a 1.000 peças e acompanham o APK para jogar offline. Créditos e links originais estão em Sobre as imagens.
+
+O passaporte passou a 160 cartões. Carimbos, partidas, XP e resgates anteriores são mantidos, inclusive a recompensa do passaporte já recebida. O layout adaptável e limpo da versão 1.3.1 continua em uso. A assinatura Android e a origem de armazenamento são as mesmas.
+
 ## Versão 1.3.1 — telas adaptáveis e mais limpas
 
 O jogo acompanha a altura visível, a largura da janela e as mudanças de orientação. A montagem distribui o espaço entre cabeçalho, tabuleiro, controles e peças, sem medidas fixas para o tabuleiro. Em telas horizontais baixas a bandeja passa para a lateral. Redimensionar preserva o centro da câmera, o zoom e a peça selecionada. As áreas seguras da tela são respeitadas.

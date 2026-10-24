@@ -1,6 +1,6 @@
-import {COUNTS} from './engine.mjs?v=1.3.1-release';
-import {ALL_SCENES,photoValid,MAX_PHOTOS} from './adventure.mjs?v=1.3.1-release';
-import {normalizeJournal,mergeJournal} from './journal.mjs?v=1.3.1-release';
+import {COUNTS} from './engine.mjs?v=1.3.2-release';
+import {ALL_SCENES,photoValid,MAX_PHOTOS} from './adventure.mjs?v=1.3.2-release';
+import {normalizeJournal,mergeJournal} from './journal.mjs?v=1.3.2-release';
 export const MAX_BACKUP_BYTES=4_000_000;
 const SCENES=ALL_SCENES;
 const ACHIEVEMENTS=['first','border','hundred','fivehundred','thousand','all'];
