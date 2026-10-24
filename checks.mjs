@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {COUNTS,makePuzzle,pieceAt,levelFromXP,earnedBatchXP,completionBonus} from './dist/engine.mjs';
 import {dropGroup,neighbors,restoreLoose,snapRadius,xpForLevel,nextReward,unlockedBetween,dailyChallenge,colorFamily,regionMatches} from './dist/mechanics.mjs';
+import {comfortZoom,cameraCenter,panAtCenter,restoreCamera} from './dist/viewport.mjs';
 for(const count of COUNTS){
  for(const ratio of [1.5,.8,4/3]){
   const p=makePuzzle(count,ratio,4581);
@@ -53,4 +54,16 @@ assert.notDeepEqual(dailyChallenge('2026-10-23',10),dailyChallenge('2026-10-24',
 assert.equal(colorFamily(25,60,180),'blue');assert.equal(colorFamily(40,130,25),'green');assert.equal(colorFamily(220,100,40),'warm');assert.equal(colorFamily(245,245,240),'light');assert.equal(colorFamily(20,20,20),'dark');
 assert.equal(regionMatches(puzzle.pieces[0],puzzle.rows,'0'),true);
 assert.equal(regionMatches(puzzle.pieces[19],puzzle.rows,'2'),true);
+const large=makePuzzle(1000,1.5,42);
+for(const scale of [.18,.28,.42]){
+ const zoom=comfortZoom(large,scale),x=large.width*.2,y=large.height*.8;
+ assert.ok(Math.min(large.cw,large.ch)*scale*zoom>=43.99,'Large mobile puzzles start with touch-sized cells.');
+ const pan=panAtCenter(large,scale*zoom,x,y),center=cameraCenter(large,scale*zoom,pan);
+ assert.ok(Math.abs(center.x-x)<1e-8&&Math.abs(center.y-y)<1e-8);
+ const resized=panAtCenter(large,scale*zoom*1.3,center.x,center.y);
+ assert.ok(Math.abs(cameraCenter(large,scale*zoom*1.3,resized).x-x)<1e-8,'Rotation preserves the region being viewed.');
+ assert.deepEqual(restoreCamera(large,{zoom,x,y,view:'compact'},scale,true),{zoom,pan},'Saved mobile camera restores zoom and region.');
+ assert.equal(restoreCamera(large,{zoom:7,x,y,view:'wide'},scale,true).zoom,zoom,'Desktop zoom does not override mobile comfort zoom.');
+}
 console.log('PASS: exact piece counts and shapes; 1000 XP transitions; magnetic snapping and groups; save migration; reward thresholds; daily challenge; color and region filters.');
+console.log('PASS: mobile comfort zoom, saved camera and orientation geometry.');
