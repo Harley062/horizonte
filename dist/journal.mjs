@@ -1,4 +1,4 @@
-import {ALL_SCENES} from './adventure.mjs?v=1.3.0-release';
+import {ALL_SCENES} from './adventure.mjs?v=1.3.1-release';
 export const JOURNEY_MISSIONS=[
  {id:'first-stamp',title:'Primeiro carimbo',copy:'Complete uma das imagens do passaporte.',goal:1,xp:40,metric:'stamps'},
  {id:'three-stamps',title:'Novos ares',copy:'Complete três imagens diferentes do passaporte.',goal:3,xp:80,metric:'stamps'},

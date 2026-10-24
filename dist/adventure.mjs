@@ -1,8 +1,8 @@
-import {seeded} from './engine.mjs?v=1.3.0-release';
-import {EXTRA_SCENES} from './new-scenes.mjs?v=1.3.0-release';
-import {ANIMAL_SCENES} from './animal-scenes.mjs?v=1.3.0-release';
-import {FLOWER_SCENES} from './flower-scenes.mjs?v=1.3.0-release';
-import {VARIETY_SCENES} from './variety-scenes.mjs?v=1.3.0-release';
+import {seeded} from './engine.mjs?v=1.3.1-release';
+import {EXTRA_SCENES} from './new-scenes.mjs?v=1.3.1-release';
+import {ANIMAL_SCENES} from './animal-scenes.mjs?v=1.3.1-release';
+import {FLOWER_SCENES} from './flower-scenes.mjs?v=1.3.1-release';
+import {VARIETY_SCENES} from './variety-scenes.mjs?v=1.3.1-release';
 export {EXTRA_SCENES,ANIMAL_SCENES,FLOWER_SCENES,VARIETY_SCENES};
 export const BONUS_SCENES=[
  {id:'snow',title:'Silêncio dos fiordes',category:'Montanhas',label:'DESTINO MONTANHAS',description:'Picos brancos refletidos na quietude da água.',location:'Noruega · Nível 2',src:'assets/bonus-snow.jpg',credit:'Ömer Gülen · Pexels',url:'https://www.pexels.com/photo/a-snowy-mountain-range-with-a-lake-in-the-background-20219263/',level:2},

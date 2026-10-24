@@ -1,6 +1,14 @@
 # Horizonte
 
 
+## Versão 1.3.1 — telas adaptáveis e mais limpas
+
+O jogo acompanha a altura visível, a largura da janela e as mudanças de orientação. A montagem distribui o espaço entre cabeçalho, tabuleiro, controles e peças, sem medidas fixas para o tabuleiro. Em telas horizontais baixas a bandeja passa para a lateral. Redimensionar preserva o centro da câmera, o zoom e a peça selecionada. As áreas seguras da tela são respeitadas.
+
+No início, a imagem e a biblioteca recebem destaque. No celular, a quantidade de peças aparece apenas na barra de jogar. Destinos, fotos, passaporte, missões e desafio diário ficam agrupados em Mais para explorar. Os temas usam um seletor único. O mapa fica em Organizar. Janelas longas rolam por dentro e mantêm o botão de fechar visível.
+
+Verificações de layout: 320×480, 390×844, 568×320, 932×430, 768×1024, 1024×600 e 1440×900 no navegador; no APK, atualização 1.3.0, rotação real, seleção/zoom, mapa, referência, ajustes e 1.000 peças. A fluidez em celulares físicos ainda precisa ser avaliada.
+
 ## Versão 1.3 — uma coleção de 100 imagens
 
 A biblioteca atual reúne 30 paisagens, 30 animais, 20 flores e 20 imagens de outros temas: cinco cidades/arquitetura, cinco de espaço, cinco de fundo do mar e cinco de cores e formas. São 97 imagens livres desde o início e três paisagens extras liberadas nos níveis 2–4. Todas aceitam as 14 quantidades de 20 a 1.000 peças. A galeria mistura os temas para mostrar a variedade logo nas primeiras imagens; o seletor de temas informa as quantidades e a busca ignora acentos e maiúsculas.

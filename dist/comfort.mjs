@@ -1,4 +1,4 @@
-import {restoreLoose} from './mechanics.mjs?v=1.3.0-release';
+import {restoreLoose} from './mechanics.mjs?v=1.3.1-release';
 export class TableHistory {
  constructor(limit=20){this.limit=limit;this.moves=[];}
  get size(){return this.moves.length;}

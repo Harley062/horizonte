@@ -1,5 +1,17 @@
-export const COMPACT_QUERY='(max-width: 700px), (max-height: 500px) and (max-width: 1000px)';
-export const SIDE_TRAY_QUERY='(max-height: 500px) and (min-width: 600px) and (max-width: 1000px)';
+export const COMPACT_QUERY='(max-width: 1024px), (max-height: 650px)';
+export const SIDE_TRAY_QUERY='(min-width: 480px) and (max-height: 650px) and (orientation: landscape)';
+// The visible viewport also changes when browser chrome or a keyboard opens.
+export function observeViewport(onChange){
+ let frame;
+ const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+  const height=Math.round(window.visualViewport?.height||window.innerHeight);
+  document.documentElement.style.setProperty('--app-height',`${height}px`);
+  onChange();
+ });};
+ window.addEventListener('resize',update,{passive:true});
+ window.visualViewport?.addEventListener('resize',update,{passive:true});
+ update();
+}
 export function comfortZoom(puzzle,baseScale){return Math.max(1,Math.min(12,44/(Math.min(puzzle.cw,puzzle.ch)*baseScale)));}
 export function cameraCenter(puzzle,scale,pan){return {x:puzzle.width/2-pan.x/scale,y:puzzle.height/2-pan.y/scale};}
 export function panAtCenter(puzzle,scale,x,y){return {x:(puzzle.width/2-x)*scale,y:(puzzle.height/2-y)*scale};}
