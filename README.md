@@ -2,6 +2,14 @@
 
 Jogo de quebra-cabeças de paisagens para navegadores de celular e computador.
 
+## Identidade visual
+
+O app consome o pacote **Horizonte UI v2**, criado no chat “Crie a identidade visual do jogo”: jade, menta e âmbar, títulos em Outfit, interface em Manrope e novo ícone ilustrado. As fontes são locais e suas licenças OFL acompanham a distribuição em `dist/horizonte-ui/fonts/`.
+
+`dist/horizonte-ui/theme.css` importa os valores e os componentes fornecidos. A ordem das folhas é `style.css`, `horizonte-ui/theme.css`, `mobile.css` e `horizonte-ui/app.css`. O último arquivo aplica a identidade aos controles recentes — mapa, filtros, bandeja e painéis — enquanto `mobile.css` mantém as dimensões, a navegação e os gestos. O tabuleiro desenhado em canvas também lê as cores do tema. Ícones de aba e de tela inicial usam os recursos do mesmo pacote.
+
+Os valores originais em JSON e TypeScript estão em `dist/horizonte-ui/`. Alterações de identidade podem ser concentradas nesse tema, preservando a lógica das peças, XP e armazenamento das partidas.
+
 ## Jogar
 
 Abra o link publicado. Escolha uma das 10 paisagens e uma quantidade: 20, 30, 40, 60, 80, 100, 150, 200, 300, 400, 500, 600, 750 ou 1000 peças.

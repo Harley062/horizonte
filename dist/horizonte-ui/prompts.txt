@@ -1,0 +1,14 @@
+FERRAMENTA: image_gen integrado. Recursos graficos de producao. Exportacoes PNG menores preservam o desenho.
+
+EMBLEMA TRANSPARENTE
+
+Use case: logo-brand. Asset type: production-ready transparent PNG emblem for an existing calm mobile jigsaw puzzle game named Horizonte. This is a meaningful visual evolution beyond the supplied thin outline icon, not a presentation board.
+Reference image: old Horizonte app icon, use only for the idea of landscape + puzzle, not as a shape to reproduce.
+Create ONE very polished compact emblem: a single ivory jigsaw puzzle piece with a clear rounded top tab and rounded corners, carrying a miniature simple scenic vista inside it. Two broad softly layered jade and mint mountain peaks, a warm amber sun in the upper right, and a restrained curved lake at the bottom. Strong iconic silhouette, warm friendly premium game feel, tactile matte ceramic/paper relief, extremely subtle shallow depth and clean edges. Front-facing, nearly orthographic. Natural proportions, no perspective tilt.
+Palette: ivory #FFFDF8, deep forest #153E36, jade #257A60, mint #BFE4D2, amber #F6C76B.
+Composition: exactly one isolated centered symbol occupying around 80% of the square canvas. Generous transparent padding on every side. The icon must remain recognizable when small, with only a few broad simple shapes. No text, no letters, no wordmark, no outline frame around the canvas, no unrelated objects, no mockup, no leaves, no extra floating pieces, no sparkles. Background must be genuinely transparent. Lighting: soft even studio light, no hard external shadow. Sophisticated casual game design.
+
+ICONE DO APLICATIVO
+
+Use case: logo-brand. Asset type: mobile application icon, square 1024 x 1024 composition, fully opaque. Use the attached new Horizonte emblem as the exact identity reference. Create an app icon ready for export: a continuous full-bleed solid deep forest background #153E36 filling all square corners. Center the supplied ivory jigsaw piece with the jade layered mountains, mint lake and amber sun, faithfully preserving its design. Make the puzzle emblem occupy 67% of the width and 74% of the height with comfortable clear space. The full icon canvas is square with NO rounded outer corners because the operating system will mask it. Use polished but restrained tactile matte paper relief, no extreme shadows. Make all silhouette edges pristine and remove any fringe or stray specks outside the puzzle piece. No text, no letters, no extra floating objects, no watermark, no added frame. Clean premium calm casual game identity.
+
