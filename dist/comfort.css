@@ -22,7 +22,7 @@ body[data-piece-size=large] .piece-button canvas{width:108px;height:108px}
 @media(max-width:700px),(max-height:500px) and (max-width:1000px){
  .tray-footer{padding:3px 4px 0;gap:9px;min-height:48px;font-size:11px}
  .undo-button{min-width:88px;font-size:12px}
- body[data-piece-size=large] .pieces{grid-template-rows:repeat(2,108px);grid-auto-columns:108px}
+ body[data-piece-size=large] .pieces{grid-template-rows:108px;grid-auto-columns:108px}
  body[data-piece-size=large] .piece-button{width:108px;height:108px;min-width:108px;flex-basis:auto}
  body[data-piece-size=large] .piece-button canvas{width:104px;height:104px}
 }

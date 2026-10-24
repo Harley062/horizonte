@@ -1,0 +1,222 @@
+export const FLOWER_SCENES=[
+  {
+    "id": "flower-rose",
+    "title": "Rosa de seda",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Pétalas suaves desenham uma rosa delicada.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-rose.jpg",
+    "credit": "DI LAI · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-photo-of-a-pink-rose-flower-18257281/"
+  },
+  {
+    "id": "flower-orchid",
+    "title": "Orquídea branca",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Detalhes de uma orquídea em plena floração.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-orchid.jpg",
+    "credit": "Diana ✨ · Pexels",
+    "url": "https://www.pexels.com/photo/a-beautiful-white-moth-orchid-flowers-9562897/"
+  },
+  {
+    "id": "flower-lotus",
+    "title": "Lótus sereno",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Uma flor repousa entre folhas sobre a água.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-lotus.jpg",
+    "credit": "julia lee · Pexels",
+    "url": "https://www.pexels.com/photo/lotus-flower-and-water-lilies-in-nature-19280054/"
+  },
+  {
+    "id": "flower-water-lily",
+    "title": "Nenúfar de luz",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "A flor branca encontra seu reflexo no lago.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-water-lily.jpg",
+    "credit": "대정 김 · Pexels",
+    "url": "https://www.pexels.com/photo/white-lotus-flower-on-water-12108942/"
+  },
+  {
+    "id": "flower-hibiscus",
+    "title": "Hibisco de orvalho",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Pequenas gotas iluminam as pétalas do hibisco.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-hibiscus.jpg",
+    "credit": "MOB DOBZ · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-photo-of-hibiscus-flower-4066819/"
+  },
+  {
+    "id": "flower-hydrangea",
+    "title": "Cores da hortênsia",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Tons de rosa, azul e violeta em pequenos buquês.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-hydrangea.jpg",
+    "credit": "Pincalo · Pexels",
+    "url": "https://www.pexels.com/photo/pink-hydrangea-flowers-17379962/"
+  },
+  {
+    "id": "flower-peony",
+    "title": "Peônia em flor",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Uma peônia rosa se abre entre folhas verdes.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-peony.jpg",
+    "credit": "Megan Lee · Pexels",
+    "url": "https://www.pexels.com/photo/beautiful-pink-peony-flower-blooming-8516728/"
+  },
+  {
+    "id": "flower-daisy",
+    "title": "Margaridas do campo",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Margaridas brancas se espalham pela natureza.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-daisy.jpg",
+    "credit": "Vladimir Srajber · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-daisy-flowers-16899188/"
+  },
+  {
+    "id": "flower-iris",
+    "title": "Íris violeta",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "O violeta revela os desenhos delicados da íris.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-iris.jpg",
+    "credit": "Adonyi Gábor · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-shot-of-an-iris-flower-8023729/"
+  },
+  {
+    "id": "flower-dahlia",
+    "title": "Dália de primavera",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Uma dália reúne cores em camadas de pétalas.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-dahlia.jpg",
+    "credit": "Siegfried Poepperl · Pexels",
+    "url": "https://www.pexels.com/photo/vibrant-pink-dahlia-flower-in-bloom-39954302/"
+  },
+  {
+    "id": "flower-poppy",
+    "title": "Papoula vermelha",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Uma flor intensa contrasta com o verde do jardim.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-poppy.jpg",
+    "credit": "Fahim Nirob · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-a-poppy-flower-15547525/"
+  },
+  {
+    "id": "flower-lavender",
+    "title": "Perfume de lavanda",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Pequenas flores de lavanda em tons de violeta.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-lavender.jpg",
+    "credit": "Townsend Walton · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-lavender-flowers-12687408/"
+  },
+  {
+    "id": "flower-lily",
+    "title": "Lírio do jardim",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Um lírio rosa floresce entre as folhas.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-lily.jpg",
+    "credit": "둥이 두 · Pexels",
+    "url": "https://www.pexels.com/photo/pink-lily-flower-26713138/"
+  },
+  {
+    "id": "flower-sunflower",
+    "title": "Girassol radiante",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Pétalas douradas cercam o coração do girassol.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-sunflower.jpg",
+    "credit": "Jeffry Surianto · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-a-sunflower-26922474/"
+  },
+  {
+    "id": "flower-tulip",
+    "title": "Tulipa de primavera",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Uma tulipa rosa celebra os dias de primavera.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-tulip.jpg",
+    "credit": "Jean-Paul Wettstein · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-pink-tulip-blooming-in-spring-garden-39972365/"
+  },
+  {
+    "id": "flower-cherry",
+    "title": "Ramo de cerejeira",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Flores delicadas revestem um ramo de cerejeira.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-cherry.jpg",
+    "credit": "Elijah O'Donnell · Pexels",
+    "url": "https://www.pexels.com/photo/white-and-red-cherry-blossom-flowers-3979186/"
+  },
+  {
+    "id": "flower-marigold",
+    "title": "Cravo-de-defunto dourado",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Um toque de laranja vivo entre as folhas verdes.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-marigold.jpg",
+    "credit": "Ankit Bhattacharjee · Pexels",
+    "url": "https://www.pexels.com/photo/a-marigold-flower-in-bloom-6716680/"
+  },
+  {
+    "id": "flower-magnolia",
+    "title": "Magnólia suave",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Branco e rosa se encontram nas pétalas da magnólia.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-magnolia.jpg",
+    "credit": "Jana Ohajdova · Pexels",
+    "url": "https://www.pexels.com/photo/a-close-up-of-a-magnolia-flower-7385667/"
+  },
+  {
+    "id": "flower-daffodil",
+    "title": "Narciso da manhã",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Um narciso claro abre seu coração amarelo.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-daffodil.jpg",
+    "credit": "Veronika Andrews · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-a-vibrant-daffodil-flower-blooming-37033166/"
+  },
+  {
+    "id": "flower-cosmos",
+    "title": "Cosmos rosa",
+    "category": "Flores",
+    "label": "FLORES & CORES",
+    "description": "Pétalas leves de cosmos sobre um fundo tranquilo.",
+    "location": "Um jardim de pequenos detalhes",
+    "src": "assets/flower-cosmos.jpg",
+    "credit": "Orlando Cediel · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-a-pink-cosmos-flower-in-bloom-36827550/"
+  }
+];

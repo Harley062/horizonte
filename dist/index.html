@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#153E36">
-  <meta name="description" content="Monte paisagens, desacelere e descubra um novo horizonte. Dez cenários e quebra-cabeças de 20 a 1.000 peças.">
+  <meta name="description" content="Monte paisagens, desacelere e descubra um novo horizonte. Paisagens, animais e flores: 100 imagens e quebra-cabeças de 20 a 1.000 peças.">
   <title>Horizonte · Paisagens para montar</title>
   <link rel="icon" href="horizonte-ui/assets/app-icon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="horizonte-ui/assets/app-icon-192.png">
   <link rel="preload" href="horizonte-ui/fonts/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="horizonte-ui/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="horizonte-ui/theme.css">
-  <link rel="stylesheet" href="mobile.css">
-  <link rel="stylesheet" href="horizonte-ui/app.css">
-  <link rel="stylesheet" href="comfort.css">
-  <link rel="stylesheet" href="adventure.css">
-  <link rel="stylesheet" href="horizonte-ui/polish.css">
+  <link rel="stylesheet" href="style.css?v=1.3.0-release">
+  <link rel="stylesheet" href="horizonte-ui/theme.css?v=1.3.0-release">
+  <link rel="stylesheet" href="mobile.css?v=1.3.0-release">
+  <link rel="stylesheet" href="horizonte-ui/app.css?v=1.3.0-release">
+  <link rel="stylesheet" href="comfort.css?v=1.3.0-release">
+  <link rel="stylesheet" href="adventure.css?v=1.3.0-release">
+  <link rel="stylesheet" href="horizonte-ui/polish.css?v=1.3.0-release">
+  <link rel="stylesheet" href="journal.css?v=1.3.0-release">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true"><defs>
@@ -40,20 +41,21 @@
 <div id="home-view">
   <header class="site-header"><a href="#" class="brand" aria-label="Horizonte, início"><span class="brand-icon"><svg><use href="#mountain"/></svg></span><span>horizonte<span class="brand-period">.</span></span></a><nav><button class="text-button" id="collection-btn"><svg><use href="#trophy"/></svg><span>Minha coleção</span><span class="collection-number" id="collection-number">0</span></button><button class="icon-button" id="settings-btn" aria-label="Ajustes e progresso"><svg><use href="#settings"/></svg></button></nav></header>
   <main class="home-main">
-    <div class="intro"><div><p class="eyebrow"><span></span> UMA PEQUENA ESCAPADA</p><h1>Seu próximo <em>horizonte.</em></h1><p class="intro-copy">Escolha uma paisagem. O tempo é seu.</p></div><div class="intro-note"><svg><use href="#leaf"/></svg><span>Sem pressa.<br>O tempo é seu.</span></div></div>
+    <div class="intro"><div><p class="eyebrow"><span></span> UMA PEQUENA ESCAPADA</p><h1>Seu próximo <em>horizonte.</em></h1><p class="intro-copy">Escolha uma imagem. O tempo é seu.</p></div><div class="intro-note"><svg><use href="#leaf"/></svg><span>Sem pressa.<br>O tempo é seu.</span></div></div>
     <section class="featured" aria-label="Prepare seu quebra-cabeça">
-      <div class="featured-photo"><img id="featured-img" src="assets/alpine.png" alt="Lago esmeralda entre montanhas"><span class="photo-tag"><svg><use href="#mountain"/></svg> SUA PRÓXIMA ESCAPADA</span><div class="photo-caption"><span id="featured-category">MONTANHAS & LAGOS</span><h2 id="featured-title">Lago esmeralda</h2><p id="featured-description">Um refúgio entre montanhas e reflexos.</p></div><span class="photo-counter"><span id="photo-index">01</span><span id="photo-total"> / 10</span></span></div>
+      <div class="featured-photo"><img id="featured-img" src="assets/alpine.png" alt="Lago esmeralda entre montanhas"><span class="photo-tag"><svg><use href="#mountain"/></svg> SUA PRÓXIMA ESCAPADA</span><div class="photo-caption"><span id="featured-category">MONTANHAS & LAGOS</span><h2 id="featured-title">Lago esmeralda</h2><p id="featured-description">Um refúgio entre montanhas e reflexos.</p></div><span class="photo-counter"><span id="photo-index">01</span><span id="photo-total"> / 100</span></span></div>
       <div class="setup"><p class="eyebrow">DO SEU JEITO</p><h2>Qual é o seu ritmo?</h2><p class="muted">De uma pausa rápida a uma grande conquista.</p><div class="count-heading"><span>Quantidade de peças</span><span id="difficulty-label">Tranquilo</span></div><div class="count-options" id="count-options"></div><label class="select-label" for="piece-count">Todas as opções</label><select id="piece-count" aria-label="Quantidade de peças"></select><div class="difficulty-note"><svg><use href="#puzzle"/></svg><p id="count-note">Um pequeno desafio para desacelerar.</p></div><button class="primary-button" id="start-btn"><svg><use href="#puzzle"/></svg><span>Começar a montar</span><svg class="button-arrow"><use href="#arrow"/></svg></button><p class="save-note"><span class="status-dot"></span> Seu progresso fica salvo neste aparelho</p><button id="resume-btn" class="resume-button" hidden>Continuar minha última partida <span>→</span></button></div>
     </section>
     <section class="personal-start" aria-label="Outras formas de jogar"><button id="destinations-btn">Destinos <span>Explore sua jornada</span></button><button id="photos-btn">Minhas fotos <span>Monte uma lembrança</span></button></section>
+    <section id="journal-hub" class="journal-hub" aria-label="Passaporte e missões"></section>
     <section id="daily-challenge" class="daily-challenge" aria-label="Desafio de hoje"></section>
-    <section class="gallery-section" aria-labelledby="gallery-title"><div class="section-heading"><div><p class="eyebrow">LUGARES PARA DESCOBRIR</p><h2 id="gallery-title">Escolha sua paisagem</h2></div><span class="gallery-total">10 paisagens + 3 extras</span></div><div class="filters" id="filters" aria-label="Filtrar paisagens"></div><div class="gallery" id="gallery"></div></section>
+    <section class="gallery-section" aria-labelledby="gallery-title"><div class="section-heading"><div><p class="eyebrow">LUGARES PARA DESCOBRIR</p><h2 id="gallery-title">Escolha seu próximo desafio</h2></div><span class="gallery-total">100 imagens para montar</span></div><div class="catalog-search"><input id="scene-search" type="search" maxlength="80" placeholder="Busque por nome, animal ou flor" aria-label="Buscar imagens" autocomplete="off"><button id="clear-search" aria-label="Limpar busca" hidden>×</button></div><div class="theme-picker"><label for="theme-select">Escolha um tema</label><select id="theme-select" aria-label="Filtrar imagens por tema"></select></div><div class="filters" id="filters" aria-label="Filtrar imagens"></div><div class="gallery" id="gallery"></div></section>
     <div class="home-bottom"><span><svg><use href="#leaf"/></svg> Feito para desconectar e se reconectar.</span><button class="text-button" id="credits-btn">Sobre as imagens <span>↗</span></button></div>
   </main><footer>horizonte. <span>Um lugar para encontrar as peças.</span></footer>
   <div class="mobile-playbar"><div><strong id="quick-scene">Lago esmeralda</strong><button id="quick-count" aria-label="Escolher quantidade de peças">20 peças ▾</button></div><button class="primary-button" id="quick-start">Montar <svg><use href="#arrow"/></svg></button></div>
 </div>
 <div id="game-view" hidden>
-  <header class="game-header"><button class="text-button" id="back-btn" aria-label="Voltar às paisagens"><svg class="back-arrow"><use href="#arrow"/></svg><span>Paisagens</span></button><div class="game-title"><strong id="game-title">Lago esmeralda</strong><span id="game-subtitle">20 peças</span></div><div class="game-header-actions"><span class="timer"><svg><use href="#clock"/></svg><span id="timer">00:00</span></span><button class="icon-button" id="sound-btn" aria-label="Ativar som" aria-pressed="false"><svg><use href="#volume"/></svg></button><button class="icon-button" id="pause-btn" aria-label="Pausar partida"><svg><use href="#pause"/></svg></button></div></header>
+  <header class="game-header"><button class="text-button" id="back-btn" aria-label="Voltar à galeria"><svg class="back-arrow"><use href="#arrow"/></svg><span>Galeria</span></button><div class="game-title"><strong id="game-title">Lago esmeralda</strong><span id="game-subtitle">20 peças</span></div><div class="game-header-actions"><span class="timer"><svg><use href="#clock"/></svg><span id="timer">00:00</span></span><button class="icon-button" id="sound-btn" aria-label="Ativar som" aria-pressed="false"><svg><use href="#volume"/></svg></button><button class="icon-button" id="pause-btn" aria-label="Pausar partida"><svg><use href="#pause"/></svg></button></div></header>
   <main class="game-main"><div class="game-progress"><span id="progress-label">Seu horizonte começa com uma peça.</span><div class="progress-info"><span id="placed-label">0 / 20</span><div class="progress-track"><div id="progress-bar"></div></div><strong id="progress-percent">0%</strong></div></div>
     <div id="board-stage" class="board-stage"><canvas id="board" aria-label="Tabuleiro. Selecione uma peça abaixo e toque no local para encaixar. Use as setas do teclado para escolher um espaço e Enter para encaixar." tabindex="0"></canvas><div class="reference-panel" id="reference-panel" hidden><img id="reference-img" alt="Imagem completa de referência"><span>SEU HORIZONTE</span></div><div class="board-tip" id="board-tip">Selecione uma peça abaixo e toque no lugar dela</div></div>
     <div class="board-controls" aria-label="Controles do tabuleiro"><button class="reference-toggle" id="reference-btn" aria-pressed="false"><svg><use href="#eye"/></svg><span>Imagem</span></button><div class="board-toolbar"><button id="zoom-out" aria-label="Diminuir zoom">−</button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Aumentar zoom">+</button><span class="toolbar-divider"></span><button id="fit-btn" aria-label="Ver o tabuleiro inteiro"><svg><use href="#fit"/></svg></button></div><button class="map-button" id="map-btn"><svg><use href="#mountain"/></svg><span>Mapa</span></button></div>
@@ -65,6 +67,6 @@
 <input id="progress-file" type="file" accept=".json,application/json" hidden>
 <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 <aside id="coach" class="coach" aria-live="polite" hidden></aside>
-<script type="module" src="app.mjs"></script>
-<script type="module" src="horizonte-ui/experience.mjs"></script>
+<script type="module" src="app.mjs?v=1.3.0-release"></script>
+<script type="module" src="horizonte-ui/experience.mjs?v=1.3.0-release"></script>
 </body></html>

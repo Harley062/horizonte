@@ -13,7 +13,7 @@ const imported=mergeProgress(base(),a);assert.equal(imported.photos.length,1);as
 assert.throws(()=>mergeProgress(a,{...a,photos:[{...photo,src:'data:image/jpeg;base64,AA=='}]}));
 assert.throws(()=>mergeProgress({...base(),photos:Array.from({length:MAX_PHOTOS},(_,i)=>({...photo,id:photo.id+i}))},a));
 for(const change of [d=>d.photos[0].src='https://external.example/photo.jpg',d=>d.sessions[a.last].rotations[0]=1,d=>d.sessions[a.last].rotations[5]=4,d=>d.sessions[a.last].loose=[{ids:[3,4],dx:10,dy:20}],d=>d.sessions[a.last].scene='missing-photo']){const broken=structuredClone(a);change(broken);assert.throws(()=>parseProgress(JSON.stringify({format:'horizonte-progress',version:1,data:broken})));}
-assert.equal(ALL_SCENES.length,13);for(const scene of ALL_SCENES){const data=base();data.completed[scene]={count:20,best:40};assert.equal(parseProgress(serializeProgress(data)).completed[scene].count,20);}
+assert.equal(ALL_SCENES.length,100);for(const scene of ALL_SCENES){const data=base();data.completed[scene]={count:20,best:40};assert.equal(parseProgress(serializeProgress(data)).completed[scene].count,20);}
 const start={zoom:2,distance:100,world:{x:50,y:30}},next=pinchCamera(start,{x:-50,y:-25},{x:150,y:25},.5);assert.ok(next.zoom>4);assert.ok(Math.abs(next.pan.x+50*.5*next.zoom-50)<1e-9);assert.ok(Math.abs(next.pan.y+30*.5*next.zoom)<1e-9);
 const p=makePuzzle(1000,1.5,1);assert.equal(p.pieces.length,1000);
 for(const count of [2,20,100,1000])for(let seed=0;seed<100;seed++){

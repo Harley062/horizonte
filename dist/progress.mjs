@@ -1,5 +1,6 @@
-import {COUNTS} from './engine.mjs';
-import {ALL_SCENES,photoValid,MAX_PHOTOS} from './adventure.mjs';
+import {COUNTS} from './engine.mjs?v=1.3.0-release';
+import {ALL_SCENES,photoValid,MAX_PHOTOS} from './adventure.mjs?v=1.3.0-release';
+import {normalizeJournal,mergeJournal} from './journal.mjs?v=1.3.0-release';
 export const MAX_BACKUP_BYTES=4_000_000;
 const SCENES=ALL_SCENES;
 const ACHIEVEMENTS=['first','border','hundred','fivehundred','thousand','all'];
@@ -35,6 +36,7 @@ export function normalizeProgress(input){
  const photos=input.photos??[];if(!Array.isArray(photos)||photos.length>MAX_PHOTOS||photos.some(p=>!photoValid(p))||new Set(photos.map(p=>p.id)).size!==photos.length)fail();
  result.photos=photos.map(p=>({id:p.id,title:p.title,src:p.src,width:p.width,height:p.height,createdAt:p.createdAt}));const scenes=[...SCENES,...photos.map(p=>p.id)];
  result.rotation=input.rotation===true;result.showTimer=input.showTimer!==false;result.tutorialDone=input.tutorialDone===true;
+ result.journal=normalizeJournal(input.journal);
  result.ambient=['rain','ocean','forest'].includes(input.ambient)?input.ambient:'off';result.ambientVolume=Number.isFinite(input.ambientVolume)?Math.max(0,Math.min(1,input.ambientVolume)):.3;
  const entries=Object.entries(input.sessions);if(entries.length>1000)fail();
  for(const [key,value] of entries)result.sessions[key]=session(value,key,scenes);
@@ -82,6 +84,7 @@ export function mergeProgress(current,incoming){
  const last=[b.last,a.last].find(key=>key&&result.sessions[key]?.placed.length<result.sessions[key]?.count);if(last)result.last=last;
  result.helpSeen=a.helpSeen||b.helpSeen;
  result.tutorialDone=a.tutorialDone||b.tutorialDone;
+ result.journal=mergeJournal(a.journal,b.journal);
  return normalizeProgress(result);
 }
 export function progressSummary(state){return {xp:state.xp,completed:Object.keys(state.completed).length,active:Object.values(state.sessions).filter(s=>s.placed.length<s.count).length,pieces:Object.values(state.sessions).reduce((total,s)=>total+s.placed.length,0)};}

@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {normalizeJournal,recordJournal,dayMissions,missionStatus,claimMission,mergeJournal,passportCount,stampTier,connectedSize} from './dist/journal.mjs';
+import {normalizeProgress,serializeProgress,parseProgress,mergeProgress} from './dist/progress.mjs';
+import {makePuzzle} from './dist/engine.mjs';
+const base=()=>({sessions:{},completed:{},achievements:{},xp:50,daily:{},journal:normalizeJournal()});
+const day='2026-10-24',state=base(),pieces=dayMissions(day).find(m=>m.id==='pieces');
+assert.equal(dayMissions(day).length,3);assert.deepEqual(dayMissions(day),dayMissions(day));
+recordJournal(state.journal,day,{pieces:9,scene:'alpine',group:1});assert.equal(claimMission(state,'daily','pieces',day),null);
+recordJournal(state.journal,day,{pieces:1,scene:'alpine',group:2});assert.equal(state.xp,50,'Tracking missions does not update XP on each piece.');
+assert.equal(missionStatus(state,pieces,'daily',day).ready,true);const before=JSON.stringify(state),reward=claimMission(state,'daily','pieces',day);assert.equal(reward.xp,20);assert.equal(JSON.stringify(state),before,'Claim preparation is transactional.');
+state.journal=reward.journal;state.xp+=reward.xp;assert.equal(claimMission(state,'daily','pieces',day),null);
+assert.equal(claimMission(parseProgress(serializeProgress(state)),'daily','pieces',day),null,'A reward cannot be claimed again after export/import.');
+assert.equal(claimMission(state,'daily','pieces','2026-10-25'),null,'Next day starts without borrowed progress.');
+recordJournal(state.journal,'2026-10-25',{pieces:10,scene:'tropical'});assert.equal(claimMission(state,'daily','pieces','2026-10-25').xp,20);
+recordJournal(state.journal,day,{finish:true,scene:'alpine',rotating:true});state.completed.alpine={count:100,best:60};assert.equal(passportCount(state),1);
+assert.equal(claimMission(state,'journey','first-stamp',day).xp,40);assert.equal(state.journal.stamps.alpine.day,day);assert.equal(state.journal.rotated,true);
+recordJournal(state.journal,'2026-10-25',{finish:true,scene:'alpine'});assert.equal(state.journal.stamps.alpine.day,day,'Replays preserve the original stamp date.');assert.equal(state.journal.stamps.alpine.rotating,true);
+recordJournal(state.journal,day,{pieces:3,scene:'tropical',group:4});assert.equal(state.journal.days[day].scenes.length,2);
+for(const count of [20,100,500,1000])assert.equal(stampTier(count).rank,[20,100,500,1000].indexOf(count)+1);
+const p=makePuzzle(20,1.5,1);assert.equal(connectedSize(p,new Set([0,1,5,6]),[6]),4);assert.equal(connectedSize(p,new Set([4,5]),[4,5]),1,'Rows do not wrap at the edge.');assert.equal(connectedSize(p,new Set(),[1]),0);
+const big=makePuzzle(1000,1.5,1);assert.equal(connectedSize(big,new Set(Array.from({length:1000},(_,i)=>i)),[999]),1000);
+const a=base(),b=base();recordJournal(a.journal,day,{pieces:10,scene:'alpine',group:2});a.journal=claimMission(a,'daily','pieces',day).journal;a.xp=70;recordJournal(b.journal,day,{pieces:20,scene:'tropical',group:4});b.xp=100;
+const merged=mergeProgress(a,b),again=mergeProgress(merged,b);assert.equal(merged.xp,100);assert.equal(merged.journal.days[day].pieces,20);assert.equal(merged.journal.days[day].scenes.length,2);assert.deepEqual(merged,again);assert.equal(claimMission(merged,'daily','pieces',day),null,'A prior claim survives a merge from the other device.');
+assert.deepEqual(mergeJournal(a.journal,b.journal),mergeJournal(b.journal,a.journal),'Journal merge has no device-order bias.');
+const legacy=base();delete legacy.journal;legacy.completed.alpine={count:20,best:100};assert.equal(passportCount(legacy),1);assert.equal(claimMission(legacy,'journey','first-stamp',day).xp,40);assert.deepEqual(normalizeProgress(legacy).journal,normalizeJournal());
+for(const mutate of [j=>j.maxGroup=-1,j=>j.claims=['unknown'],j=>j.days[day]={pieces:-1},j=>j.days['2026-02-31']={},j=>j.stamps.unknown={day},j=>Object.defineProperty(j.days,'__proto__',{value:{},enumerable:true})]){const j=normalizeJournal();mutate(j);assert.throws(()=>normalizeJournal(j));}
+console.log('PASS: daily/journey goals; explicit transactional XP claims; duplicate-claim and backup/merge protection; legacy stamps; dates; 1000-piece adjacency; invalid journal rejection.');

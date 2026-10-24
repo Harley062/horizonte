@@ -1,5 +1,22 @@
 # Horizonte
 
+
+## Versão 1.3 — uma coleção de 100 imagens
+
+A biblioteca atual reúne 30 paisagens, 30 animais, 20 flores e 20 imagens de outros temas: cinco cidades/arquitetura, cinco de espaço, cinco de fundo do mar e cinco de cores e formas. São 97 imagens livres desde o início e três paisagens extras liberadas nos níveis 2–4. Todas aceitam as 14 quantidades de 20 a 1.000 peças. A galeria mistura os temas para mostrar a variedade logo nas primeiras imagens; o seletor de temas informa as quantidades e a busca ignora acentos e maiúsculas.
+
+O passaporte reúne os 100 cartões e aproveita as conclusões anteriores. Os carimbos evoluem pela quantidade máxima concluída: Descoberta (20+), Explorador (100+), Viajante (500+) e Mestre (1.000). Primeiro carimbo e conclusão com rotação ficam registrados para as novas conclusões. As fotos próprias continuam disponíveis separadamente.
+
+Há três missões diárias e seis missões da jornada. O progresso é acompanhado durante a montagem, mas o XP extra só é recebido ao tocar em Resgatar. Cada missão tem uma recompensa única; exportar, importar ou reabrir mantém os resgates. As missões da jornada não expiram. As diárias variam entre dez encaixes, concluir uma imagem, montar peças em duas imagens e formar um par conectado no tabuleiro. O XP de encaixes permanece em blocos de dez. A conclusão agora apresenta um cartão da imagem, o carimbo e um atalho para as recompensas.
+
+O APK Android 1.3.0 usa o mesmo identificador, assinatura e origem HTTPS local das versões anteriores. Instale por cima, sem desinstalar, para preservar os dados. Fontes, módulos e todas as 100 imagens acompanham o APK. O arquivo de progresso também inclui passaporte, missões e resgates.
+
+As fotografias adicionais do Pexels têm autores e páginas originais registrados nos módulos new-scenes.mjs, animal-scenes.mjs, flower-scenes.mjs e variety-scenes.mjs, e aparecem em Sobre as imagens. Há 97 fotografias Pexels e três paisagens geradas com IA que já faziam parte do jogo.
+
+Verificações desta versão: node checks.mjs; node comfort-checks.mjs; node adventure-checks.mjs; node journal-checks.mjs; node catalog-checks.mjs. Os testes cobrem IDs, arquivos, créditos, proporções, XP em blocos, busca, contagem por categoria, carimbos, objetivos, resgates e combinação de backups sem duplicação. O APK é verificado em emulador; a avaliação em celulares físicos continua necessária.
+
+As seções abaixo documentam a base do jogo e a evolução das versões anteriores.
+
 Jogo de quebra-cabeças de paisagens para navegadores de celular e computador.
 
 ## Identidade visual

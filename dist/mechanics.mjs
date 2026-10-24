@@ -22,7 +22,8 @@ export function restoreLoose(puzzle,groups,placed){
   return result;
 }
 export function snapRadius(puzzle,scale){return Math.min(Math.min(puzzle.cw,puzzle.ch)*.55,22/scale);}
-export function dropGroup(puzzle,groups,ids,dx,dy,tolerance){
+export function dropGroup(puzzle,groups,ids,dx,dy,tolerance,options={}){
+  if(options.rotated)return {groups,anchored:[],joined:false,returned:true};
   const moving=new Set(ids),remaining=groups.filter(g=>!g.ids.some(id=>moving.has(id)));
   let merged=[...moving],joined=false;
   if(Math.hypot(dx,dy)<=tolerance)return {groups:remaining,anchored:merged,joined};
@@ -34,6 +35,7 @@ export function dropGroup(puzzle,groups,ids,dx,dy,tolerance){
     }
   }
   if(Math.hypot(dx,dy)<=tolerance)return {groups:remaining,anchored:merged,joined};
+  if(options.returnInvalid&&!joined)return {groups,anchored:[],joined:false,returned:true};
   return {groups:[...remaining,{ids:merged,dx,dy}],anchored:[],joined,ids:merged};
 }
 export function colorFamily(r,g,b){

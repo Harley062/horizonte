@@ -1,0 +1,222 @@
+export const VARIETY_SCENES=[
+  {
+    "id": "theme-venice",
+    "title": "Canais de Veneza",
+    "category": "Cidades",
+    "label": "CIDADES · VENEZA",
+    "description": "Pontes e fachadas antigas acompanham o reflexo das águas.",
+    "location": "Veneza, Itália",
+    "src": "assets/theme-venice.jpg",
+    "credit": "Nana V · Pexels",
+    "url": "https://www.pexels.com/photo/canal-in-venice-15919517/"
+  },
+  {
+    "id": "theme-paris",
+    "title": "Paris ao entardecer",
+    "category": "Cidades",
+    "label": "CIDADES · PARIS",
+    "description": "Telhados e a Torre Eiffel desenham um horizonte cheio de história.",
+    "location": "Paris, França",
+    "src": "assets/theme-paris.jpg",
+    "credit": "Metehan Demirkaya · Pexels",
+    "url": "https://www.pexels.com/photo/cityscape-of-paris-city-with-eiffel-tower-9864231/"
+  },
+  {
+    "id": "theme-blue-city",
+    "title": "Escadas da cidade azul",
+    "category": "Cidades",
+    "label": "CIDADES · CHEFCHAOUEN",
+    "description": "Degraus e paredes azuis revelam os detalhes de uma cidade encantadora.",
+    "location": "Chefchaouen, Marrocos",
+    "src": "assets/theme-blue-city.jpg",
+    "credit": "Ryutaro Tsukata · Pexels",
+    "url": "https://www.pexels.com/photo/staircase-among-blue-barriers-in-city-5472518/"
+  },
+  {
+    "id": "theme-tokyo",
+    "title": "Luzes de Tóquio",
+    "category": "Cidades",
+    "label": "CIDADES · TÓQUIO",
+    "description": "Janelas iluminadas formam um mosaico na noite da cidade.",
+    "location": "Tóquio, Japão",
+    "src": "assets/theme-tokyo.jpg",
+    "credit": "Irina Senti · Pexels",
+    "url": "https://www.pexels.com/photo/tokyo-skyscrapers-at-night-with-illuminated-windows-36664021/"
+  },
+  {
+    "id": "theme-rio",
+    "title": "Rio entre montanhas",
+    "category": "Cidades",
+    "label": "CIDADES · RIO DE JANEIRO",
+    "description": "Prédios, mar e montanhas se encontram neste panorama carioca.",
+    "location": "Rio de Janeiro, Brasil",
+    "src": "assets/theme-rio.jpg",
+    "credit": "K · Pexels",
+    "url": "https://www.pexels.com/photo/cityscape-of-rio-de-janeiro-23732415/"
+  },
+  {
+    "id": "theme-moon",
+    "title": "Detalhes da Lua",
+    "category": "Espaço",
+    "label": "ESPAÇO · LUA",
+    "description": "Crateras e sombras revelam a beleza do nosso satélite natural.",
+    "location": "Observada de São Pedro de Alcântara, Brasil",
+    "src": "assets/theme-moon.jpg",
+    "credit": "Dennis Ariel · Pexels",
+    "url": "https://www.pexels.com/fr-fr/photo/gros-plan-detaille-de-la-lune-de-la-terre-a-sao-pedro-33433627/"
+  },
+  {
+    "id": "theme-nebula",
+    "title": "Nuvens do cosmos",
+    "category": "Espaço",
+    "label": "ESPAÇO · NEBULOSA",
+    "description": "Nuvens coloridas e estrelas distantes compõem um céu para explorar.",
+    "location": "Nebulosa IC 1396",
+    "src": "assets/theme-nebula.jpg",
+    "credit": "Scott Lord · Pexels",
+    "url": "https://www.pexels.com/photo/nebula-in-space-27744814/"
+  },
+  {
+    "id": "theme-andromeda",
+    "title": "Galáxia de Andrômeda",
+    "category": "Espaço",
+    "label": "ESPAÇO · ANDRÔMEDA",
+    "description": "Uma espiral luminosa se destaca em um campo de estrelas.",
+    "location": "Galáxia de Andrômeda",
+    "src": "assets/theme-andromeda.jpg",
+    "credit": "ArWeltAtty Attila · Pexels",
+    "url": "https://www.pexels.com/photo/stunning-view-of-the-andromeda-galaxy-in-space-35083109/"
+  },
+  {
+    "id": "theme-milky-way",
+    "title": "Caminho de estrelas",
+    "category": "Espaço",
+    "label": "ESPAÇO · VIA LÁCTEA",
+    "description": "Um caminho luminoso atravessa a imensidão do céu noturno.",
+    "location": "Céu de La Fresneda, Espanha",
+    "src": "assets/theme-milky-way.jpg",
+    "credit": "Luis Felipe Alburquerque Briganti · Pexels",
+    "url": "https://www.pexels.com/photo/milky-way-in-starry-night-sky-5191867/"
+  },
+  {
+    "id": "theme-earth",
+    "title": "A Terra vista do espaço",
+    "category": "Espaço",
+    "label": "ESPAÇO · PLANETA TERRA",
+    "description": "Nuvens, oceanos e tecnologia se encontram acima do nosso planeta.",
+    "location": "Órbita da Terra",
+    "src": "assets/theme-earth.jpg",
+    "credit": "SpaceX · Pexels",
+    "url": "https://www.pexels.com/photo/satellite-view-of-earth-586072/"
+  },
+  {
+    "id": "theme-sunlit-reef",
+    "title": "Recife iluminado",
+    "category": "Fundo do mar",
+    "label": "FUNDO DO MAR · LUZ E CORAIS",
+    "description": "A luz atravessa a água e revela um jardim de corais.",
+    "location": "Sob a superfície do oceano",
+    "src": "assets/theme-sunlit-reef.jpg",
+    "credit": "Francesco Ungaro · Pexels",
+    "url": "https://www.pexels.com/photo/underwater-photo-with-a-coral-reef-18229776/"
+  },
+  {
+    "id": "theme-coral-details",
+    "title": "Texturas do recife",
+    "category": "Fundo do mar",
+    "label": "FUNDO DO MAR · COR E TEXTURA",
+    "description": "Formas delicadas e pequenos detalhes compõem um mosaico submarino.",
+    "location": "Entre os corais",
+    "src": "assets/theme-coral-details.jpg",
+    "credit": "Francesco Ungaro · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-coral-reef-17317998/"
+  },
+  {
+    "id": "theme-reef-life",
+    "title": "Jardim debaixo d’água",
+    "category": "Fundo do mar",
+    "label": "FUNDO DO MAR · VIDA NO RECIFE",
+    "description": "Peixes passeiam por um recife cheio de cores e movimento.",
+    "location": "Recifes do Egito",
+    "src": "assets/theme-reef-life.jpg",
+    "credit": "Svetozar Milashevich · Pexels",
+    "url": "https://www.pexels.com/photo/underwater-photo-of-coral-reef-with-fishes-7974687/"
+  },
+  {
+    "id": "theme-kelp",
+    "title": "Floresta submarina",
+    "category": "Fundo do mar",
+    "label": "FUNDO DO MAR · ALGAS E REFLEXOS",
+    "description": "Algas acompanham o movimento das águas sob a luz do oceano.",
+    "location": "Uma floresta de algas",
+    "src": "assets/theme-kelp.jpg",
+    "credit": "Kindel Media · Pexels",
+    "url": "https://www.pexels.com/photo/kelp-underwater-8849617/"
+  },
+  {
+    "id": "theme-ocean-light",
+    "title": "Ondas de luz",
+    "category": "Fundo do mar",
+    "label": "FUNDO DO MAR · AZUL DO OCEANO",
+    "description": "Reflexos da superfície desenham caminhos luminosos na água.",
+    "location": "Logo abaixo das ondas",
+    "src": "assets/theme-ocean-light.jpg",
+    "credit": "Jess Loiterton · Pexels",
+    "url": "https://www.pexels.com/photo/underwater-waves-5007946/"
+  },
+  {
+    "id": "theme-paint-swirl",
+    "title": "Dança das tintas",
+    "category": "Cores e formas",
+    "label": "CORES E FORMAS · TINTAS EM MOVIMENTO",
+    "description": "Tons vibrantes se misturam em curvas que convidam a descobrir cada detalhe.",
+    "location": "Um encontro de cores",
+    "src": "assets/theme-paint-swirl.jpg",
+    "credit": "Anni Roenkae · Pexels",
+    "url": "https://www.pexels.com/photo/an-abstract-painting-4793425/"
+  },
+  {
+    "id": "theme-rainbow-flow",
+    "title": "Corrente de cores",
+    "category": "Cores e formas",
+    "label": "CORES E FORMAS · CORES VIBRANTES",
+    "description": "Linhas de tinta formam um universo de contrastes e caminhos.",
+    "location": "Cores em fluxo",
+    "src": "assets/theme-rainbow-flow.jpg",
+    "credit": "Katie Rainbow 🏳️‍🌈 · Pexels",
+    "url": "https://www.pexels.com/photo/photograph-of-vibrant-colors-8276914/"
+  },
+  {
+    "id": "theme-geometric",
+    "title": "Mosaico geométrico",
+    "category": "Cores e formas",
+    "label": "CORES E FORMAS · GEOMETRIA",
+    "description": "Janelas e blocos de cores criam um quebra-cabeça dentro da imagem.",
+    "location": "Geometria na arquitetura",
+    "src": "assets/theme-geometric.jpg",
+    "credit": "NorrieXF · Pexels",
+    "url": "https://www.pexels.com/photo/facade-of-a-colorful-building-9359216/"
+  },
+  {
+    "id": "theme-bubbles",
+    "title": "Universo de bolhas",
+    "category": "Cores e formas",
+    "label": "CORES E FORMAS · BOLHAS E REFLEXOS",
+    "description": "Pequenas bolhas revelam contornos brilhantes e reflexos coloridos.",
+    "location": "Um mundo de reflexos",
+    "src": "assets/theme-bubbles.jpg",
+    "credit": "Engin Akyurt · Pexels",
+    "url": "https://www.pexels.com/photo/close-up-shot-of-a-soap-bubbles-10410921/"
+  },
+  {
+    "id": "theme-pencils",
+    "title": "Lápis de todas as cores",
+    "category": "Cores e formas",
+    "label": "CORES E FORMAS · ARCO-ÍRIS DE LÁPIS",
+    "description": "Pontas e cores alinhadas formam um padrão cheio de criatividade.",
+    "location": "Uma caixa de criatividade",
+    "src": "assets/theme-pencils.jpg",
+    "credit": "Pavlo · Pexels",
+    "url": "https://www.pexels.com/photo/coloured-pencils-1226402/"
+  }
+];
