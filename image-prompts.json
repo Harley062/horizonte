@@ -1,0 +1,17 @@
+{
+  "mode": "Built-in OpenAI image generation",
+  "prompts": [
+    {
+      "asset": "dist/assets/alpine.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium landscape jigsaw puzzle artwork. Create an exceptionally beautiful fine-art travel photograph of an emerald alpine lake surrounded by dramatic jagged snow-capped Dolomite mountains, a tiny wooden chalet along the right shore, larch trees with warm autumn foliage framing foreground left, crisp reflection in still water, pink peach sunrise clouds. Rich yet natural teal, forest green and amber, delicate detailed textures across ALL regions for an enjoyable jigsaw including the sky. Horizontal 3:2 composition, highly detailed, sharp, tranquil and cinematic. No people, no lettering, no text, no watermarks, no border. Entire image is scenic artwork, not a game screenshot."
+    },
+    {
+      "asset": "dist/assets/tropical.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium landscape jigsaw puzzle artwork. Create an exceptionally beautiful fine-art travel photograph of a secluded tropical cove in Brazil, curved pristine pale sand beach, clear aquamarine water revealing textured reef and rocks, granite mountains and lush emerald jungle, distinctive palm trees leaning over shore in foreground, warm late-afternoon sunlight, detailed turquoise waves and delicate peach cumulus clouds. Rich natural colors, photorealistic, crisp intricate detail across all areas to make a delightful jigsaw. Horizontal 3:2 composition. No people, no lettering, no watermark, no border. Entire image scenic artwork, not a game screenshot."
+    },
+    {
+      "asset": "dist/assets/sakura.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium landscape jigsaw puzzle artwork. Create an exceptionally beautiful fine-art travel photograph of a serene Japanese garden in full cherry blossom season, an elegant red arched footbridge over a clear koi pond, soft pink sakura branches across the upper foreground, mossy stones, ferns, Japanese maple foliage, a distant small traditional pagoda and mountains, warm soft morning mist, rich natural pastel pinks and jade greens, impeccable crisp botanical textures for an enjoyable jigsaw in every part of the image. Horizontal 3:2 composition, cinematic professional landscape photography. No people, no lettering, no text, no watermark, no border. Entire image is landscape artwork, not a game screenshot."
+    }
+  ]
+}
