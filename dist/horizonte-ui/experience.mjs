@@ -39,7 +39,7 @@ function organizeSettings(){
  const help=document.createElement('div');help.className='settings-help';for(const node of [...content.querySelectorAll('[data-action="tutorial"],[data-action="help"]')])help.append(node);panels[0].append(help);content.append(footer);
  const error=content.querySelector('#progress-error');select(error&&!error.hidden?'progress':lastSettingsTab);
 }
-new MutationObserver(organizeSettings).observe(content,{childList:true});
+if(content)new MutationObserver(organizeSettings).observe(content,{childList:true});
 organizeSettings();
 
 const daily=document.getElementById('daily-challenge');

@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="horizonte-ui/polish.css?v=1.3.2-release">
   <link rel="stylesheet" href="journal.css?v=1.3.2-release">
   <link rel="stylesheet" href="responsive.css?v=1.3.2-release">
+  <link rel="stylesheet" href="flow.css?v=1.4.0">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true"><defs>
@@ -40,25 +41,75 @@
 <symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
 </defs></svg>
 <div id="home-view">
-  <header class="site-header"><a href="#" class="brand" aria-label="Horizonte, início"><span class="brand-icon"><svg><use href="#mountain"/></svg></span><span>horizonte<span class="brand-period">.</span></span></a><nav><button class="text-button" id="collection-btn" aria-label="Abrir meu passaporte"><svg><use href="#trophy"/></svg><span>Minha coleção</span><span class="collection-number" id="collection-number">0</span></button><button class="icon-button" id="settings-btn" aria-label="Ajustes e progresso"><svg><use href="#settings"/></svg></button></nav></header>
+  <header class="site-header"><a href="#" class="brand" aria-label="Horizonte, início"><span class="brand-icon"><svg><use href="#mountain"/></svg></span><span>horizonte<span class="brand-period">.</span></span></a><nav><button class="text-button" id="collection-btn" aria-label="Abrir minha coleção e passaporte"><svg><use href="#trophy"/></svg><span>Coleção</span><span class="collection-number" id="collection-number">0</span></button><button class="icon-button" id="settings-btn" aria-label="Ajustes e progresso"><svg><use href="#settings"/></svg></button></nav></header>
+  <div id="home-save-warning" class="save-warning home-storage-warning" role="status" hidden><p></p><button class="flow-link" data-retry-save>Tentar novamente</button></div>
   <main class="home-main">
-    <div class="intro"><div><p class="eyebrow"><span></span> UMA PEQUENA ESCAPADA</p><h1>Seu próximo <em>horizonte.</em></h1><p class="intro-copy">Escolha uma imagem. O tempo é seu.</p></div><div class="intro-note"><svg><use href="#leaf"/></svg><span>Sem pressa.<br>O tempo é seu.</span></div></div>
-    <section class="featured" aria-label="Prepare seu quebra-cabeça">
-      <div class="featured-photo"><img id="featured-img" src="assets/alpine.png" alt="Lago esmeralda entre montanhas"><span class="photo-tag"><svg><use href="#mountain"/></svg> SUA PRÓXIMA ESCAPADA</span><div class="photo-caption"><span id="featured-category">MONTANHAS & LAGOS</span><h2 id="featured-title">Lago esmeralda</h2><p id="featured-description">Um refúgio entre montanhas e reflexos.</p></div><span class="photo-counter"><span id="photo-index">01</span><span id="photo-total"> / 160</span></span></div>
-      <div class="setup"><p class="eyebrow">DO SEU JEITO</p><h2>Qual é o seu ritmo?</h2><p class="muted">De uma pausa rápida a uma grande conquista.</p><div class="count-heading"><span>Quantidade de peças</span><span id="difficulty-label">Tranquilo</span></div><div class="count-options" id="count-options"></div><label class="select-label" for="piece-count">Todas as opções</label><select id="piece-count" aria-label="Quantidade de peças"></select><div class="difficulty-note"><svg><use href="#puzzle"/></svg><p id="count-note">Um pequeno desafio para desacelerar.</p></div><button class="primary-button" id="start-btn"><svg><use href="#puzzle"/></svg><span>Começar a montar</span><svg class="button-arrow"><use href="#arrow"/></svg></button><p class="save-note"><span class="status-dot"></span> Seu progresso fica salvo neste aparelho</p><button id="resume-btn" class="resume-button" hidden>Continuar minha última partida <span>→</span></button></div>
-    </section>
+    <div class="intro"><div><h1 id="home-title" tabindex="-1">Encontre sua próxima paisagem</h1><p class="intro-copy" id="home-copy">Escolha um lugar e monte no seu ritmo.</p></div><div class="intro-note"></div></div>
+    <section id="resume-hub" class="resume-hub" aria-label="Retomar uma montagem" hidden></section>
     <details class="explore-panel" id="explore-panel"><summary>Mais para explorar <span>Missões, passaporte e suas fotos</span></summary>
     <section class="personal-start" aria-label="Outras formas de jogar"><button id="destinations-btn">Destinos <span>Explore sua jornada</span></button><button id="photos-btn">Minhas fotos <span>Monte uma lembrança</span></button></section>
     <section id="journal-hub" class="journal-hub" aria-label="Passaporte e missões"></section>
     <section id="daily-challenge" class="daily-challenge" aria-label="Desafio de hoje"></section>
     </details>
-    <section class="gallery-section" aria-labelledby="gallery-title"><div class="section-heading"><div><p class="eyebrow">LUGARES PARA DESCOBRIR</p><h2 id="gallery-title">Encontre sua próxima imagem</h2></div><span class="gallery-total">160 imagens para montar</span></div><div class="catalog-search"><input id="scene-search" type="search" maxlength="80" placeholder="Buscar na biblioteca" aria-label="Buscar imagens" autocomplete="off"><button id="clear-search" aria-label="Limpar busca" hidden>×</button></div><div class="theme-picker"><label for="theme-select">Escolha um tema</label><select id="theme-select" aria-label="Filtrar imagens por tema"></select></div><div class="filters" id="filters" aria-label="Filtrar imagens"></div><div class="gallery" id="gallery"></div></section>
+    <section class="gallery-section" aria-labelledby="gallery-title"><div class="section-heading"><div><p class="eyebrow">LUGARES PARA DESCOBRIR</p><h2 id="gallery-title">Paisagens</h2></div><span class="gallery-total">160 imagens para montar</span></div><div class="catalog-search"><input id="scene-search" type="search" maxlength="80" placeholder="Buscar na biblioteca" aria-label="Buscar imagens" autocomplete="off"><button id="clear-search" aria-label="Limpar busca" hidden>×</button></div><div class="theme-picker"><label for="theme-select">Escolha um tema</label><select id="theme-select" aria-label="Filtrar imagens por tema"></select></div><div class="filters" id="filters" aria-label="Filtrar imagens"></div><div class="gallery" id="gallery"></div></section>
     <div class="home-bottom"><span><svg><use href="#leaf"/></svg> Feito para desconectar e se reconectar.</span><button class="text-button" id="credits-btn">Sobre as imagens <span>↗</span></button></div>
   </main><footer>horizonte. <span>Um lugar para encontrar as peças.</span></footer>
-  <div class="mobile-playbar"><div><strong id="quick-scene">Lago esmeralda</strong><button id="quick-count" aria-label="Escolher quantidade de peças">20 peças ▾</button></div><button class="primary-button" id="quick-start">Montar <svg><use href="#arrow"/></svg></button></div>
+  <div class="mobile-playbar"><div><strong id="quick-scene">Lago esmeralda</strong><button id="quick-count" aria-label="Escolher quantidade de peças" hidden>20 peças</button></div><button id="quick-start" class="primary-button flow-action">Escolher paisagem <svg><use href="#arrow"/></svg></button></div>
 </div>
+<section id="preparation-view" class="flow-page" hidden aria-labelledby="prep-heading">
+  <button id="prep-back" class="flow-back"><svg aria-hidden="true"><use href="#arrow"/></svg>Paisagens</button>
+  <h1 id="prep-heading" class="flow-heading" tabindex="-1">Preparar montagem</h1>
+  <div class="prep-layout featured">
+    <div class="featured-photo"><img id="featured-img" src="assets/alpine.png" alt="Lago esmeralda"><span id="featured-category" hidden></span><span class="photo-counter"><span id="photo-index"></span><span id="photo-total"></span></span></div>
+    <div class="prep-controls">
+      <h2 id="featured-title">Lago esmeralda</h2>
+      <p id="featured-description" class="prep-description">Um refúgio entre montanhas e reflexos.</p>
+      <span class="prep-count-title" id="count-label">Quantidade de peças</span>
+      <div class="count-options" id="count-options" role="group" aria-labelledby="count-label"></div>
+      <button id="all-counts-btn" class="flow-link all-counts-link">Ver todas as quantidades</button>
+      <select id="piece-count" aria-label="Quantidade de peças" hidden></select>
+      <div class="prep-helper"><strong><span id="prep-count-label">20 peças</span> · <span id="difficulty-label">Leve</span></strong><p id="count-note">Monte no seu ritmo.</p></div>
+      <p class="prep-mode" id="prep-mode" hidden></p>
+      <div id="prep-progress" class="prep-progress" hidden></div>
+      <div class="prep-actions">
+        <button class="primary-button flow-action" id="start-btn"><span>Começar montagem</span><svg class="button-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="restart-btn" class="flow-link" hidden>Recomeçar</button>
+        <p class="prep-save-note" id="prep-save-note">O progresso será salvo neste navegador.</p>
+      </div>
+      <button id="resume-btn" hidden>Continuar montagem</button>
+    </div>
+  </div>
+</section>
+<section id="entry-view" class="flow-page entry-page" aria-labelledby="entry-heading" hidden>
+  <button id="entry-back" class="flow-back"><svg aria-hidden="true"><use href="#arrow"/></svg>Paisagens</button>
+  <div class="entry-main" id="entry-main">
+    <img id="entry-image" alt="" src="assets/alpine.png">
+    <h1 id="entry-heading" tabindex="-1">Preparando sua montagem…</h1>
+    <p id="entry-scene"></p>
+    <progress id="entry-loader" class="entry-loader" aria-label="Preparando montagem"></progress>
+    <p id="entry-message" role="status">Só mais um instante.</p>
+    <button id="entry-cancel" class="flow-secondary">Cancelar</button>
+    <p id="entry-preserved">Sua partida anterior está preservada.</p>
+    <div id="entry-failure" class="entry-error" hidden>
+      <h2 id="entry-error-title">Não foi possível salvar</h2>
+      <p id="entry-error-reason" data-role="reason">Você pode tentar novamente ou jogar temporariamente nesta aba.</p>
+      <p>O novo progresso ainda não foi gravado.</p>
+      <button id="entry-retry" class="primary-button flow-action">Tentar novamente</button>
+      <button id="entry-temporary" class="flow-secondary">Jogar só nesta aba</button>
+      <button id="entry-return" class="flow-link">Voltar</button>
+    </div>
+    <div id="entry-load-error" class="entry-error" hidden>
+      <h2>Não foi possível abrir a imagem</h2>
+      <p>Seu progresso foi preservado. Tente carregar novamente.</p>
+      <button id="entry-reload" class="primary-button flow-action">Tentar carregar novamente</button>
+      <button id="entry-load-return" class="flow-link">Voltar</button>
+    </div>
+  </div>
+</section>
 <div id="game-view" hidden>
-  <header class="game-header"><button class="text-button" id="back-btn" aria-label="Voltar à galeria"><svg class="back-arrow"><use href="#arrow"/></svg><span>Galeria</span></button><div class="game-title"><strong id="game-title">Lago esmeralda</strong><span id="game-subtitle">20 peças</span></div><div class="game-header-actions"><span class="timer"><svg><use href="#clock"/></svg><span id="timer">00:00</span></span><button class="icon-button" id="sound-btn" aria-label="Ativar som" aria-pressed="false"><svg><use href="#volume"/></svg></button><button class="icon-button" id="pause-btn" aria-label="Pausar partida"><svg><use href="#pause"/></svg></button></div></header>
+  <header class="game-header"><button class="text-button" id="back-btn" aria-label="Voltar às paisagens"><svg class="back-arrow"><use href="#arrow"/></svg><span>Paisagens</span></button><div class="game-title"><strong id="game-title">Lago esmeralda</strong><span id="game-subtitle">20 peças</span></div><div class="game-header-actions"><span class="timer"><svg><use href="#clock"/></svg><span id="timer">00:00</span></span><button class="icon-button" id="sound-btn" aria-label="Ativar som" aria-pressed="false"><svg><use href="#volume"/></svg></button><button class="icon-button" id="pause-btn" aria-label="Pausar partida"><svg><use href="#pause"/></svg></button></div></header>
+  <div id="game-save-state" class="save-state" role="status">Verificando salvamento…</div>
+  <div id="game-save-warning" class="save-warning" role="status" hidden><p></p><button class="flow-link" data-retry-save>Tentar novamente</button></div>
   <main class="game-main"><div class="game-progress"><span id="progress-label">Seu horizonte começa com uma peça.</span><div class="progress-info"><span id="placed-label">0 / 20</span><div class="progress-track"><div id="progress-bar"></div></div><strong id="progress-percent">0%</strong></div></div>
     <div id="board-stage" class="board-stage"><canvas id="board" aria-label="Tabuleiro. Selecione uma peça abaixo e toque no local para encaixar. Use as setas do teclado para escolher um espaço e Enter para encaixar." tabindex="0"></canvas><div class="reference-panel" id="reference-panel" hidden><img id="reference-img" alt="Imagem completa de referência"><span>SEU HORIZONTE</span></div><div class="board-tip" id="board-tip">Selecione uma peça abaixo e toque no lugar dela</div></div>
     <div class="board-controls" aria-label="Controles do tabuleiro"><button class="reference-toggle" id="reference-btn" aria-pressed="false"><svg><use href="#eye"/></svg><span>Imagem</span></button><div class="board-toolbar"><button id="zoom-out" aria-label="Diminuir zoom">−</button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Aumentar zoom">+</button><span class="toolbar-divider"></span><button id="fit-btn" aria-label="Ver o tabuleiro inteiro"><svg><use href="#fit"/></svg></button></div><button class="map-button" id="map-btn"><svg><use href="#mountain"/></svg><span>Mapa</span></button></div>
@@ -70,6 +121,6 @@
 <input id="progress-file" type="file" accept=".json,application/json" hidden>
 <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 <aside id="coach" class="coach" aria-live="polite" hidden></aside>
-<script type="module" src="app.mjs?v=1.3.2-release"></script>
-<script type="module" src="horizonte-ui/experience.mjs?v=1.3.2-release"></script>
+<script type="module" src="app.mjs?v=1.4.0"></script>
+<script type="module" src="horizonte-ui/experience.mjs?v=1.4.0"></script>
 </body></html>

@@ -16,6 +16,11 @@ function session(value,key,scenes){
  const placed=ids(value.placed,count),order=value.order===undefined?Array.from({length:count},(_,id)=>id):ids(value.order,count);
  if(order.length!==count)fail();
  const result={scene:value.scene,count,seed:integer(value.seed,0,4294967295),placed,order,elapsed:integer(value.elapsed??0,0,315360000),hints:integer(value.hints??0,0,1000000),challengeDate,updatedAt:integer(value.updatedAt??0,0,8640000000000000)};
+ if(value.attemptId!==undefined){if(typeof value.attemptId!=='string'||!/^[a-zA-Z0-9:_-]{1,180}$/.test(value.attemptId))fail();result.attemptId=value.attemptId;}
+ for(const field of ['createdAt','lastPlayedAt','completedAt'])if(value[field]!==undefined)result[field]=integer(value[field],0,8640000000000000);
+ if(value.puzzleVersion!==undefined)result.puzzleVersion=integer(value.puzzleVersion,1,1);
+ if(value.imageRatio!==undefined){if(!Number.isFinite(value.imageRatio)||value.imageRatio<=0||value.imageRatio>100)fail();result.imageRatio=value.imageRatio;}
+ if(value.completionApplied===true)result.completionApplied=true;
  if(value.rotating===true){if(!Array.isArray(value.rotations)||value.rotations.length!==count)fail();result.rotating=true;result.rotations=value.rotations.map(n=>integer(n,0,3));if(placed.some(id=>result.rotations[id]!==0))fail();}
  const seen=new Set(placed);result.loose=[];
  if(value.loose!==undefined){
@@ -33,6 +38,8 @@ function session(value,key,scenes){
 export function normalizeProgress(input){
  if(!isObject(input)||!isObject(input.sessions)||!isObject(input.completed)||!isObject(input.achievements))fail();
  const result={sessions:{},completed:{},achievements:{},xp:integer(input.xp,0,1e9),daily:{},sound:input.sound===true,vibration:input.vibration!==false,traySize:input.traySize==='large'?'large':'standard',helpSeen:input.helpSeen===true};
+ if(input.flowVersion!==undefined)result.flowVersion=integer(input.flowVersion,1,1);
+ if(input.revision!==undefined)result.revision=integer(input.revision,0,Number.MAX_SAFE_INTEGER);
  const photos=input.photos??[];if(!Array.isArray(photos)||photos.length>MAX_PHOTOS||photos.some(p=>!photoValid(p))||new Set(photos.map(p=>p.id)).size!==photos.length)fail();
  result.photos=photos.map(p=>({id:p.id,title:p.title,src:p.src,width:p.width,height:p.height,createdAt:p.createdAt}));const scenes=[...SCENES,...photos.map(p=>p.id)];
  result.rotation=input.rotation===true;result.showTimer=input.showTimer!==false;result.tutorialDone=input.tutorialDone===true;

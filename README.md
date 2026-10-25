@@ -1,5 +1,32 @@
 # Horizonte
 
+## Versão 1.4.0 — início, preparação e retomada
+
+Esta atualização parte do commit 012ba64 da versão principal 1.3.2, com 160 imagens, fotos próprias, rotação, câmera, missões, passaporte e transferência manual de progresso. Os wireframes aprovados estão em docs/wireframes/.
+
+O início destaca uma tentativa em andamento e permite consultar todas as demais. Escolher uma imagem abre sua preparação; trocar a dificuldade preserva os outros espaços de partida. As seis escolhas rápidas convivem com o seletor completo de 14 quantidades. Recomeçar exige confirmação.
+
+A entrada prepara os recursos antes de substituir a sessão. Cancelamentos e erros de imagem preservam a tentativa anterior. Retomar conserva a ordem da bandeja, os grupos, o tempo, a câmera e a modalidade exata, inclusive desafios diários e rotação.
+
+O armazenamento mantém a chave horizonte-v1 e acrescenta metadados opcionais de tentativa e geometria, preservados também no arquivo de transferência. A conclusão registra último encaixe, XP, conquistas e passaporte no mesmo estado final. Registros legados completos não recebem bônus retroativos. Datas de criação desconhecidas não são inventadas.
+
+A aba gravadora é coordenada com Web Locks. Outra aba pode consultar e escolher explicitamente jogar temporariamente; não sobrescreve silenciosamente o progresso. Sem esse recurso, a interface oferece o modo temporário. Falhas de leitura e formatos futuros nunca autorizam substituir os dados originais. Uma falha de gravação mantém o último estado confirmado e as alterações em memória; o aviso permanece até a recuperação.
+
+O site e o Android compartilham os arquivos de dist/. O projeto Android está em android/, versão 1.4.0 (código 8), com o mesmo identificador com.horizonte.paisagens e a mesma origem de armazenamento. As assinaturas e senhas ficam fora do repositório. O APK de distribuição está na seção Releases do GitHub; os arquivos de teste não fazem parte dele.
+
+Site: https://paisagens-puzzle-qu.mintylarch12.chatgpt.site/
+
+Código e versões: https://github.com/Harley062/horizonte
+
+### Abrir esta entrega
+
+Na pasta desta implementação, execute python -m http.server 8768 --bind 127.0.0.1 e abra http://127.0.0.1:8768/preview.html. A prévia permite inspecionar celular, tela menor, orientação horizontal e tablet. O app sem moldura está em /dist/.
+
+### Verificação do fluxo
+
+Execute node flow-checks.mjs, além das cinco verificações já existentes. As amostras em qa-fixtures/ são dados sintéticos para testar importação, retomada de 32/100 peças com grupos e conclusão da última peça. Não contêm progresso real. Evidências e comparação com os wireframes estão em qa-evidence/ e design-qa.md. Os arquivos de prévia e QA ficam fora de dist/ e não fazem parte do aplicativo servido em produção.
+
+
 
 ## Versão 1.3.2 — 160 imagens para descobrir
 
@@ -47,7 +74,7 @@ Os valores originais em JSON e TypeScript estão em `dist/horizonte-ui/`. Altera
 
 Abra o link publicado. Escolha uma das 10 paisagens e uma quantidade: 20, 30, 40, 60, 80, 100, 150, 200, 300, 400, 500, 600, 750 ou 1000 peças.
 
-As peças disponíveis na bandeja são embaralhadas ao começar ou retomar uma partida. Em Organizar, “Embaralhar” mistura novamente as peças. Os encaixes, grupos e posições já montados continuam salvos. A bandeja não exibe números que revelem a posição correta da imagem; grupos conectados mostram apenas a quantidade de peças juntas.
+As peças disponíveis na bandeja são embaralhadas ao começar uma nova tentativa. Retomar preserva a ordem salva. Em Organizar, “Embaralhar” mistura novamente as peças. Os encaixes, grupos e posições já montados continuam salvos. A bandeja não exibe números que revelem a posição correta da imagem; grupos conectados mostram apenas a quantidade de peças juntas.
 
 Arraste uma peça para cima para levantá-la da bandeja. Deslize para os lados para percorrer a bandeja. As peças encaixam quando chegam perto do lugar correto; peças vizinhas podem ser conectadas fora do encaixe e movidas juntas. Você também pode tocar em uma peça e no seu lugar no tabuleiro. Use o zoom, a organização por cor e região, o filtro de bordas, a imagem de referência e as dicas. As setas laterais trocam páginas de 24 peças. As barras de rolagem ficam invisíveis, preservando os gestos, a roda do mouse e o teclado.
 

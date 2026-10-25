@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizonte · Prévia do fluxo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ee;color:#153e36;font:14px system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:18px}
+header strong{font-size:16px}a{color:#1c634e;text-underline-offset:4px}main{padding:0 20px 30px;width:max-content;min-width:100%;display:flex;justify-content:center}
+iframe{display:block;box-sizing:content-box;width:390px;height:844px;background:#fffdf8;border:1px solid #cfded4}
+</style>
+<header><strong>Horizonte · prévia</strong><a href="?width=390&height=844">Celular</a><a href="?width=320&height=568">Tela menor</a><a href="?width=844&height=390">Celular deitado</a><a href="?width=768&height=1024">Tablet</a><a href="dist/">Abrir app</a></header>
+<main><iframe id="app-preview" src="dist/" title="Horizonte"></iframe></main>
+<script>
+const params=new URLSearchParams(location.search),frame=document.getElementById('app-preview');
+const width=Math.max(320,Math.min(1440,Number(params.get('width'))||390));
+const height=Math.max(320,Math.min(1200,Number(params.get('height'))||844));
+frame.style.width=width+'px';frame.style.height=height+'px';
+</script>
+</html>

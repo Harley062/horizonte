@@ -1,0 +1,88 @@
+{
+  "format": "horizonte-progress",
+  "version": 1,
+  "exportedAt": "2026-10-25T01:25:31.780Z",
+  "data": {
+    "sessions": {
+      "alpine:20": {
+        "scene": "alpine",
+        "count": 20,
+        "seed": 42,
+        "placed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "order": [
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "elapsed": 760,
+        "hints": 2,
+        "challengeDate": null,
+        "updatedAt": 0,
+        "loose": []
+      }
+    },
+    "completed": {},
+    "achievements": {},
+    "xp": 50,
+    "daily": {},
+    "sound": false,
+    "vibration": true,
+    "traySize": "standard",
+    "helpSeen": true,
+    "photos": [],
+    "rotation": false,
+    "showTimer": true,
+    "tutorialDone": true,
+    "journal": {
+      "days": {},
+      "stamps": {},
+      "claims": [],
+      "maxGroup": 0,
+      "rotated": false
+    },
+    "ambient": "off",
+    "ambientVolume": 0.3,
+    "style": {
+      "theme": "garden",
+      "frame": "natural"
+    },
+    "last": "alpine:20"
+  }
+}
