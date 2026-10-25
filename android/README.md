@@ -1,6 +1,6 @@
 # Horizonte para Android
 
-Aplicativo Android com o jogo completo empacotado localmente. Não carrega o site publicado: HTML, módulos, fontes e 160 imagens acompanham o APK. O identificador é `com.horizonte.paisagens`, versão 1.4.0 (código 8), Android 7.0/API 24 ou superior, com Android System WebView atualizado. Não há código nativo específico de uma arquitetura; o mesmo APK atende ARM e x86.
+Aplicativo Android com o jogo completo empacotado localmente. Não carrega o site publicado: HTML, módulos, fontes e 160 imagens acompanham o APK. O identificador é `com.horizonte.paisagens`, versão 1.5.0 (código 9), Android 7.0/API 24 ou superior, com Android System WebView atualizado. Não há código nativo específico de uma arquitetura; o mesmo APK atende ARM e x86.
 
 O aplicativo mantém a identidade Horizonte UI v2, peças de 20 a 1.000, embaralhamento, XP em blocos de dez, grupos, mapas, filtros e temas. A versão 1.1 acrescenta peças maiores na bandeja, desfazer movimentos soltos, recolher peças e controlar a vibração. O progresso usa o armazenamento privado do WebView e permanece após fechar e abrir. Instale sobre a versão 1.0, sem desinstalar: a assinatura, o identificador e a origem do armazenamento foram preservados. Desinstalar o aplicativo apaga os dados locais.
 
@@ -46,3 +46,8 @@ Início com retomada, preparação separada da paisagem, 14 quantidades, retomad
 Para reutilizar uma assinatura original guardada fora do repositório: ./build.ps1 -WithTests -SigningDirectory <pasta-da-assinatura>. A pasta deve conter horizonte.jks e password.dpapi deste usuário Windows. Nenhuma chave ou senha acompanha o GitHub.
 
 A suíte atual é selecionada com o argumento de instrumentação -e suite flow. Ela verifica a atualização de 1.3.2, retomada, dificuldades independentes, 14 quantidades, rotação da tela, falha de gravação, modo temporário e recuperação explícita. flow-seed prepara apenas dados sintéticos antes da atualização, em um emulador isolado. As demais suítes documentam versões anteriores e seus seletores antigos.
+
+
+## Versão 1.5.0
+
+Bandeja virtual contínua, filtros e posição retomáveis, pinça ancorada, duplo toque, arraste com cancelamento e recuperação da gravação no retorno da Activity. A suíte mobile injeta toques com TOOL_TYPE_FINGER, verifica partidas de 1.000 peças com janela de renderização limitada, rotação, arraste real, pinça sem encaixe acidental, gravações adiadas e salvamento após callbacks de pausa/retomada. Os registros e limites estão em ../mobile-validation.md.

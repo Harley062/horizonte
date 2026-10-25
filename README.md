@@ -1,5 +1,16 @@
 # Horizonte
 
+## Versão 1.5.0 — gestos e bandeja no celular
+
+A partida passa a usar rolagem contínua com renderização apenas das peças próximas da tela, seleção sem reconstrução e retomada na região da bandeja salva. Bordas fica a um toque; filtros de cor/região mostram quantas peças restam e podem ser limpos juntos.
+
+Arrastar para levantar uma peça é separado de deslizar a bandeja. O tabuleiro se move nas bordas durante o arraste e mantém a câmera dentro da imagem. Pinça ancorada, duplo toque e botões de zoom com transição breve convivem com teclado, peças maiores e movimento reduzido. Grupos já soltos podem ser deslocados e desfeitos. Checkpoints são adiados durante gestos; o retorno do Android recupera a gravação.
+
+A chave de progresso e os campos anteriores permanecem compatíveis. A propriedade opcional session.tray conserva filtros e uma âncora na ordem salva, inclusive na transferência manual. Os testes e limites desta etapa estão em mobile-validation.md. Execute também node interaction-checks.mjs; a suíte Android atual é selecionada por -e suite mobile.
+
+O APK 1.5.0 usa código 9 e a assinatura original. As notas estão em RELEASE-NOTES-1.5.0.md e os arquivos de distribuição ficam na seção Releases do GitHub.
+
+
 ## Versão 1.4.0 — início, preparação e retomada
 
 Esta atualização parte do commit 012ba64 da versão principal 1.3.2, com 160 imagens, fotos próprias, rotação, câmera, missões, passaporte e transferência manual de progresso. Os wireframes aprovados estão em docs/wireframes/.

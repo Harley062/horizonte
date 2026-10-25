@@ -19,8 +19,11 @@ public final class SmokeInstrumentation extends Instrumentation {
     private boolean librarySuite;
     private boolean flowSuite;
     private boolean seedFlow;
-    @Override public void onCreate(Bundle arguments) { super.onCreate(arguments);flowSuite=arguments!=null&&("flow".equals(arguments.getString("suite"))||"flow-seed".equals(arguments.getString("suite")));seedFlow=arguments!=null&&"flow-seed".equals(arguments.getString("suite"));comfortSuite=arguments!=null&&"comfort".equals(arguments.getString("suite"));adventureSuite=arguments!=null&&"adventure".equals(arguments.getString("suite"));interfaceSuite=arguments!=null&&"interface".equals(arguments.getString("suite"));librarySuite=arguments!=null&&"library".equals(arguments.getString("suite"));responsiveSuite=arguments!=null&&"responsive".equals(arguments.getString("suite"));journalSuite=arguments!=null&&"journal".equals(arguments.getString("suite"));start(); }
+    private boolean mobileSuite;
+    private boolean mobileVisual;
+    @Override public void onCreate(Bundle arguments) { super.onCreate(arguments);mobileVisual=arguments!=null&&"mobile-visual".equals(arguments.getString("suite"));mobileSuite=mobileVisual||(arguments!=null&&"mobile".equals(arguments.getString("suite")));flowSuite=arguments!=null&&("flow".equals(arguments.getString("suite"))||"flow-seed".equals(arguments.getString("suite")));seedFlow=arguments!=null&&"flow-seed".equals(arguments.getString("suite"));comfortSuite=arguments!=null&&"comfort".equals(arguments.getString("suite"));adventureSuite=arguments!=null&&"adventure".equals(arguments.getString("suite"));interfaceSuite=arguments!=null&&"interface".equals(arguments.getString("suite"));librarySuite=arguments!=null&&"library".equals(arguments.getString("suite"));responsiveSuite=arguments!=null&&"responsive".equals(arguments.getString("suite"));journalSuite=arguments!=null&&"journal".equals(arguments.getString("suite"));start(); }
     @Override public void onStart() {
+        if(mobileSuite){new MobileSuite(this,mobileVisual).run();return;}
         if(flowSuite){new FlowSuite(this,seedFlow).run();return;}
         if(librarySuite){new LibrarySuite(this).run();return;}
         if(responsiveSuite){new ResponsiveSuite(this).run();return;}

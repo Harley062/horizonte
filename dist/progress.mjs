@@ -1,6 +1,7 @@
 import {COUNTS} from './engine.mjs?v=1.3.2-release';
 import {ALL_SCENES,photoValid,MAX_PHOTOS} from './adventure.mjs?v=1.3.2-release';
 import {normalizeJournal,mergeJournal} from './journal.mjs?v=1.3.2-release';
+import {normalizeTray} from './interaction.mjs?v=1.5.0';
 export const MAX_BACKUP_BYTES=4_000_000;
 const SCENES=ALL_SCENES;
 const ACHIEVEMENTS=['first','border','hundred','fivehundred','thousand','all'];
@@ -21,6 +22,7 @@ function session(value,key,scenes){
  if(value.puzzleVersion!==undefined)result.puzzleVersion=integer(value.puzzleVersion,1,1);
  if(value.imageRatio!==undefined){if(!Number.isFinite(value.imageRatio)||value.imageRatio<=0||value.imageRatio>100)fail();result.imageRatio=value.imageRatio;}
  if(value.completionApplied===true)result.completionApplied=true;
+ if(value.tray!==undefined)result.tray=normalizeTray(value.tray,count);
  if(value.rotating===true){if(!Array.isArray(value.rotations)||value.rotations.length!==count)fail();result.rotating=true;result.rotations=value.rotations.map(n=>integer(n,0,3));if(placed.some(id=>result.rotations[id]!==0))fail();}
  const seen=new Set(placed);result.loose=[];
  if(value.loose!==undefined){

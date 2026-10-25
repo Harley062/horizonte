@@ -1,0 +1,31 @@
+/* Native scrolling stays on the tray; the canvas owns table gestures. */
+.playing .pieces.virtual-tray{display:block;position:relative;overflow-x:auto;overflow-y:hidden;height:calc(var(--tray-cell,84px) + 8px);padding:4px;touch-action:pan-x;scroll-snap-type:none;overflow-anchor:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
+.playing .virtual-tray .tray-track{position:relative;flex:none;min-height:0}
+.playing .virtual-tray .tray-empty{position:absolute;inset:8px;margin:0;text-align:center;z-index:1;min-width:0;line-height:1.5;font-size:12px}
+.playing .virtual-tray .piece-button{position:absolute;min-width:0!important;min-height:0;max-width:none;flex:none;display:grid;place-items:center;touch-action:pan-x;transition:background-color 120ms,border-color 120ms;transform:none;scroll-snap-align:none;contain:layout paint}
+.playing .virtual-tray .piece-button canvas{width:100%!important;height:100%!important;object-fit:contain;pointer-events:none}
+.playing .virtual-tray .piece-button.is-lifted{opacity:.35}
+.playing .virtual-tray[data-axis=vertical]{height:100%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+.playing .virtual-tray[data-axis=vertical] .piece-button{touch-action:pan-y}
+.playing .tray-row{min-height:0}
+.playing .mobile-tray-actions #quick-edges-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.playing #quick-edges-btn[aria-pressed=true],.playing #tools-btn[data-filtered=true]{background:var(--hz-jade-700);color:var(--hz-white);border-color:var(--hz-jade-700)}
+.playing .board-controls .board-toolbar #zoom-label{display:block;min-width:38px;align-self:center;text-align:center;font-size:10px;font-variant-numeric:tabular-nums;color:var(--hz-text-secondary)}
+.playing .board-toolbar button{width:44px;min-width:44px}
+.playing #page-label{font-variant-numeric:tabular-nums;font-size:10px;min-width:58px;text-align:right}
+.playing .tray-filter-summary{min-width:0;max-width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--hz-border);padding:0 4px;font-size:11px;color:var(--hz-text-secondary)}
+.tray-filter-summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray-filter-summary button{min-height:44px;flex:none;font-size:12px;text-decoration:underline;color:var(--hz-jade-700)}
+.playing .board-stage[data-dragging=true]{outline:2px solid var(--hz-jade-600);outline-offset:-2px}
+.playing .board-stage[data-snap-ready=true]{outline:3px solid var(--hz-jade-700);outline-offset:-3px}
+#drag-preview{will-change:transform;left:0!important;top:0!important;contain:strict}
+@media(max-width:1024px),(max-height:650px){
+ .playing .tray-heading strong{font-size:13px}
+ .playing .mobile-tray-actions{gap:3px}
+ .playing .mobile-tray-actions .chip{font-size:11px;padding:8px;min-height:44px}
+ .playing .tray-heading{gap:4px}
+ .playing .tray-heading #remaining-label{font-size:10px}
+}
+@media(max-width:359px){.playing .mobile-tray-actions .chip{padding:8px 7px}.playing #mobile-hint-btn span{display:none}.playing #mobile-hint-btn{min-width:44px}.playing .board-controls{gap:4px}.playing .board-toolbar #zoom-label{min-width:32px;font-size:9px}}
+@media(min-width:480px) and (max-height:650px) and (orientation:landscape){.playing #mobile-hint-btn span{display:none}.playing #mobile-hint-btn{min-width:44px}.playing .mobile-tray-actions .chip{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.playing .virtual-tray .piece-button{transition:none}}

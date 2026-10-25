@@ -27,3 +27,7 @@ qa-evidence/*
 !qa-evidence/android-1.4.0/
 !qa-evidence/android-1.4.0/**
 qa-evidence/android-1.4.0/flow-failed.png
+!qa-evidence/mobile-1.5.0/
+!qa-evidence/mobile-1.5.0/**
+qa-evidence/mobile-1.5.0/mobile-failed.png
+qa-evidence/mobile-1.5.0/mobile-landscape.png
